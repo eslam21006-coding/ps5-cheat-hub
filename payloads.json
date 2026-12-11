@@ -1,0 +1,17 @@
+{
+  "name": "Cheat Hub",
+  "payloads": [
+    {
+      "id": "cheathub",
+      "name": "Cheat Hub",
+      "filename": "cheathub.elf",
+      "version": "v1.0.2",
+      "last_update": "2026-12-12",
+      "url": "https://github.com/eslam21006-coding/ps5-cheat-hub/releases/download/v1.0.2/cheathub.elf",
+      "checksum": "5fdcf0c1f0285c6fcf6fedff4639ec5f47d3eacb6c49c04bc443ebf33372359c",
+      "description": "Cheat manager for offline single-player games",
+      "category": "Games",
+      "source": "https://github.com/eslam21006-coding/ps5-cheat-hub"
+    }
+  ]
+}
