@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en" dir="ltr" manifest="/cheathub.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheat Hub</title>
+<link rel="icon" href="/icon.png">
+<style>
+/* PS5 Cheat Hub interface. SPDX-License-Identifier: GPL-3.0-or-later */
+:root{--bg:#0a0f1e;--panel:#121a30;--raise:#1a2542;--line:#26345a;--text:#eef3ff;--dim:#9fb0d4;--mint:#3ee0c8;--ink:#05201c;--amber:#ffc45e;--red:#ff7d72;--r:14px}
+*{box-sizing:border-box}
+html{font-size:16px}
+@media(min-width:1500px){html{font-size:22px}}
+body{margin:0;background:radial-gradient(120% 90% at 85% -10%,#173052 0,var(--bg) 55%) fixed var(--bg);color:var(--text);font:1rem/1.45 "SST","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;display:grid;grid-template-columns:15.5rem 1fr;height:100vh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.7rem;font-weight:600;line-height:1.2}
+h2{font-size:1.05rem;font-weight:600;margin:1.8rem 0 .7rem}
+.dim{color:var(--dim)}.small{font-size:.85rem}.num{font-variant-numeric:tabular-nums}
+nav{background:rgba(8,12,25,.72);border-inline-end:1px solid var(--line);padding:1.3rem .8rem;overflow:auto;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;font-weight:700;font-size:1.15rem;padding:0 .6rem 1.2rem}
+.brand img{width:2.1rem;height:2.1rem;border-radius:9px;margin-inline-end:.65rem}
+nav button{display:flex;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:.62rem .7rem;margin-bottom:.2rem;color:var(--dim);cursor:pointer}
+nav button[aria-current]{background:var(--raise);color:var(--text)}
+nav .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--mint);margin-inline-start:auto}
+nav .ver{margin-top:auto;padding:.8rem .7rem 0}
+main{overflow:auto;padding:1.8rem 2.4rem 4rem}
+:focus{outline:none}
+:focus-visible,.pad :focus{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgba(62,224,200,.35)}
+.btn{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:.55rem 1.1rem;cursor:pointer;margin:0 0 .5rem;margin-inline-end:.6rem}
+.btn.go{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:600}
+.btn.stop{border-color:var(--red);color:var(--red)}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.3rem;margin-bottom:1rem}
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:center;background:linear-gradient(100deg,#163a4a,var(--panel) 70%);border:1px solid #2b5a66;border-radius:20px;padding:1.4rem 1.6rem}
+html[dir=rtl] .hero{background:linear-gradient(-100deg,#163a4a,var(--panel) 70%)}
+.hero .cover{width:8.5rem}
+.cover{aspect-ratio:1;width:100%;border-radius:12px;background:var(--raise);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:var(--dim);overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.9rem;margin-top:1rem}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1rem}
+.stats b{display:block;font-size:1.5rem;font-weight:600;line-height:1.25}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.4rem,1fr));gap:1.1rem}
+.tile{background:none;border:0;padding:0;text-align:start;cursor:pointer;border-radius:12px;min-width:0}
+.tile span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .name{margin-top:.5rem;font-weight:600}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:.05rem .6rem;font-size:.78rem;color:var(--dim);margin-inline-end:.35rem;white-space:nowrap}
+.tag.good{color:var(--mint);border-color:#24705f}.tag.warn{color:var(--amber);border-color:#7a5c22}.tag.bad{color:var(--red);border-color:#7c3a39}
+.chips{display:flex;flex-wrap:wrap;margin:.9rem 0}
+.chip{background:none;border:1px solid var(--line);border-radius:99px;padding:.3rem .95rem;margin:0 0 .45rem;margin-inline-end:.45rem;color:var(--dim);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+input[type=text],input[type=search],input[type=tel],select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.55rem .9rem;width:100%;max-width:30rem}
+.cheat{display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.cheat:last-child{border:0}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.info{background:none;border:0;text-align:start;cursor:pointer;border-radius:8px;min-width:0}
+.info b{font-weight:600;overflow-wrap:anywhere}
+.star{background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--dim);border-radius:8px;padding:.1rem .4rem}
+.star[aria-pressed=true]{color:var(--amber)}
+.sw{width:3.5rem;height:1.95rem;border-radius:99px;border:0;background:#33436d;position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:.2rem;inset-inline-start:.2rem;width:1.55rem;height:1.55rem;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--mint)}
+.sw[aria-checked=true]::after{transform:translateX(1.55rem)}
+html[dir=rtl] .sw[aria-checked=true]::after{transform:translateX(-1.55rem)}
+.sw[disabled]{opacity:.35}.sw.busy{opacity:.6}
+.opt{display:flex;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border:0}.opt .grow{padding-inline-end:1.2rem}
+.bar{height:.5rem;border-radius:9px;background:var(--raise);overflow:hidden;margin:.7rem 0}
+.bar i{display:block;height:100%;background:var(--mint)}
+#modal{position:fixed;inset:0;background:rgba(4,7,16,.78);display:flex;align-items:center;justify-content:center;z-index:9;padding:1rem}
+#modal[hidden]{display:none}
+#card{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:44rem;width:100%;max-height:88vh;overflow:auto;padding:1.6rem 1.8rem}
+#card h2{margin:0 0 .7rem;font-size:1.3rem}
+#card p{margin-bottom:.8rem}
+#toast{position:fixed;bottom:1.6rem;inset-inline-end:1.8rem;background:var(--text);color:var(--bg);border-radius:12px;padding:.7rem 1.2rem;max-width:28rem;font-weight:600;z-index:10}
+#toast[hidden]{display:none}
+.center{grid-column:1/-1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:1.5rem}
+.center>div{max-width:46rem}
+ol{padding-inline-start:1.4rem}li{margin-bottom:.4rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;margin:0 0 1rem}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:.78rem/1.5 ui-monospace,Consolas,monospace;margin:0;max-height:24rem;overflow:auto}
+.pin{font-size:2.2rem;letter-spacing:.35rem;font-weight:700;direction:ltr;display:inline-block}
+@media(max-width:820px){
+ body{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ nav{order:2;flex-direction:row;border:0;border-top:1px solid var(--line);padding:.4rem;overflow:auto}
+ .brand,nav .ver{display:none}
+ nav button{width:auto;white-space:nowrap;margin:0;padding:.6rem .8rem}
+ main{padding:1.1rem 1rem 2rem}
+ .hero{grid-template-columns:5rem 1fr;gap:1rem;padding:1rem}.hero .cover{width:5rem}.hero>:last-child{grid-column:1/-1}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr))}
+ .cheat{padding:.7rem .8rem;gap:.4rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Menu"></nav>
+<main id="main" tabindex="-1"></main>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-labelledby="mt"></div></div>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+/* ------------------------------------------------------------------ words */
+const EN={
+home:'Home',mine:'My Games',playing:'Currently Playing',all:'All Games',favs:'Favorites',updates:'Cheat Updates',diag:'Diagnostics',settings:'Settings',
+noGame:'No game is running',noGameHint:'Start a game, then come back here. The game stays open in the background.',
+open:'Open cheats',allOff:'Switch all off',active:'{0} on',starting:'The game is still loading.',
+sGames:'Games found',sWith:'Games with cheats',sFiles:'Cheat files',sWorked:'Cheats that worked here',sLast:'Last update',never:'Never',
+recent:'Recently played',withCheats:'Ready for your games',emptyDb:'No cheats downloaded yet',emptyDbHint:'Download the cheats for the games on this console. Nothing else is downloaded.',getMine:'Get cheats for my games',
+search:'Search',fAll:'All',fCheats:'With cheats',fFav:'Favorites',fRecent:'Recently played',fInternal:'Internal',fM2:'M.2 SSD',fUsb:'USB',
+noGames:'No games found',noGamesHint:'Install or mount a game first, then scan again.',scan:'Scan again',nothing:'Nothing matches.',more:'Show more',
+files:'{0} cheat files',exactN:'for your version',noFiles:'No cheats',otherVer:'other versions only',notMounted:'Not mounted',
+version:'Version',platform:'Platform',region:'Region',storage:'Storage',format:'Format',path:'Location',titleId:'Title ID',
+internal:'Internal storage',usb:'USB storage',m2:'M.2 SSD',pkg:'Installed package',folder:'Folder',other:'Other',image:'{0} image',
+running:'Running now',notRunning:'Not running',startFirst:'Start this game to switch cheats on.',
+updGame:'Update this game',noCheats:'No cheats for this game yet',noCheatsHint:'Try updating, or import a file from a phone, a PC or a USB drive.',
+wrongVer:'These cheats are for other versions of the game',wrongVerHint:'You have {0}. The files are for: {1}. A cheat only works when the game code is the same.',
+showOther:'Show cheats for other versions ({0})',
+verified:'Verified compatible',exact:'Exact version match, not independently tested',potential:'Potentially compatible',incompatible:'Incompatible',unsupported:'Unsupported format',unknown:'Unknown compatibility',
+worked:'Worked here',suspect:'Game closed after use',once:'One-time change',partial:'Partly on',
+cat_all:'All',cat_master:'Master codes',cat_damage:'Damage',cat_health:'Health',cat_stamina:'Stamina',cat_mana:'Magic',cat_ammo:'Ammo',cat_money:'Money',cat_xp:'Experience',cat_cooldown:'Cooldowns',cat_items:'Items',cat_movement:'Movement',cat_other:'Other',
+needs:'Needs',conflictsWith:'Cannot run together with',author:'Author',source:'Source',patches:'Memory changes',forVer:'Made for version',desc:'Description',cheatId:'Cheat ID',why:'Why',
+onAlso:'Also switched on: {0}',offAlso:'Also switched off: {0}',isOn:'{0} is on',isOff:'{0} is off',allOffDone:'All cheats are off',
+presets:'Presets',savePreset:'Save what is on now',presetName:'Preset name',apply:'Apply',del:'Delete',presetDone:'Preset applied',presetSaved:'Preset saved',
+auto:'Switch my cheats back on automatically',autoHint:'Only cheats that already worked here on this game version. Also needs the main switch in Settings.',
+cancel:'Cancel',close:'Close',ok:'OK',retry:'Try again',cont:'Use it anyway',fix:'What to do',detail:'Details',
+updMine:'Installed games',updMineHint:'Recommended. Only the games found on this console.',updAll:'Everything',updAllHint:'The complete collection, for offline use. Takes longer.',
+updRunning:'Updating',updStop:'Stop',lastMine:'Last successful update: {0}',
+r_ok:'Update finished',r_partial:'Finished, but some sources failed',r_failed:'The update failed. Your cheats are unchanged.',r_cancelled:'Update stopped',r_no_sources:'All sources are switched off',
+newN:'New',updN:'Updated',rejN:'Not usable',upToDate:'Everything was already up to date.',
+sources:'Sources',sourcesHint:'Cheats are made by their authors. Cheat Hub downloads them from these public collections.',addSource:'Add a GitHub repository',repo:'owner/repository',branch:'Branch',folderOpt:'Folder (optional)',remove:'Remove',clearSrc:'Delete its files',
+import:'Import',importHint:'Choose a JSON, SHN, MC4 or ZIP file. From USB: put files in a folder named "cheathub" on the drive.',importFile:'Choose a file',importUsb:'Import from USB',imported:'{0} new, {1} updated, {2} not usable',
+dOk:'Everything needed is working',service:'Service',sRun:'Running, version {0}',kernel:'Game memory access',kYes:'Available',firmware:'Console firmware',store:'Cheat Hub storage',sYes:'Writable',sNo:'Not writable. Check free space.',
+progs:'Other programs found',progsHint:'Two programs that change the same game can undo each other\'s work. Use one at a time.',progCheat:'Also changes game memory',none:'None',log:'Log',
+lang:'Language',autoMain:'Automatic activation',autoMainHint:'Off by default. Also has to be switched on for each game.',
+lan:'Phone and PC access',lanHint:'Lets devices in your home network open Cheat Hub. Off by default.',lanOpen:'On the other device open',lanPin:'and enter this PIN',forget:'Forget all devices',forgot:'All devices were removed',localOnly:'Can only be changed on the console.',
+compat:'Compatible downloads',compatTry:'Switch on and try again',compatHint:'Use only if updates fail with "no connection" although the internet works. The connection is then not checked for authenticity. Files are still compared with the repository listing.',
+app:'Cheat Hub version',appHint:'New versions are installed by hand, see the guide. Your cheats and settings stay.',appRepo:'Release repository (owner/name)',check:'Check now',checkStart:'Check when Cheat Hub opens',newer:'Version {0} is available',latest:'You have the latest version',
+tile:'Home screen icon',tileHint:'It is under Media, next to Games. Add it again if it is missing.',tileDo:'Add icon',tileOk:'Done. Look under Media in a minute.',tileNone:'Add Cheat Hub to your home screen',tileNoneHint:'The icon is not there yet. Until then, start cheathub.elf in Payload Manager again to open this page.',tileAsk:'Add the icon?',tileAsk1:'Your firmware has no command to add just one icon. The only way is to let the PS5 go through all installed titles and register the new ones.',tileAsk2:'Payload Manager adds its own icon the same way. Your games are not reinstalled. Close your game first.',
+quit:'Stop Cheat Hub',quitHint:'Cheats that are on stay on until the game closes.',quitDo:'Stop',
+dead:'Cheat Hub is not running',deadHint:'The icon is fine, but the program behind it is not running. It has to be started after every restart of the console.',
+dead1:'Run your jailbreak as usual.',dead2:'Open Payload Manager and start cheathub.elf.',dead3:'This page continues by itself.',deadTip:'To avoid this step, add cheathub.elf to the Autoload list in Payload Manager once.',waiting:'Waiting for Cheat Hub',
+pair:'Connect this device',pairHint:'On the console, open Cheat Hub, then Settings, and enter the PIN shown there.',connect:'Connect',
+favEmpty:'No favorites yet',favHint:'Press the star next to a cheat to keep it here.',favN:'{0} favorites',
+R:{
+game_not_running:['The game is not running.','Start the game, wait until you can play, then switch the cheat on.'],
+other_game_running:['A different game is running.','Open the cheats of the game shown under Currently Playing.'],
+game_not_ready:['The game is still loading.','Wait until you can move your character, then try again.'],
+game_closed:['The game closed while the cheat was being switched on.','Start the game again.'],
+no_kernel_access:['Cheat Hub has no access to game memory.','Run the jailbreak again, then start Cheat Hub again.'],
+firmware_unsupported:['This build does not know your console firmware.','Use a Cheat Hub build made for your firmware. Nothing was changed.'],
+version_mismatch:['This cheat was made for another version of the game.','Update the cheats, or use the game version the cheat was made for.'],
+version_unknown:['The version of your game could not be read.','Start the game: the running game tells its version.'],
+needs_confirmation:['This cheat was made for another version, but the game code at its place is the same.','It will probably work, but nobody tested it on your version. Save your game first.'],
+other_version:['Made for another version, but the game code at its place is the same.','You can try it. Save your game first.'],
+module_not_loaded:['The part of the game this cheat changes is not loaded yet.','Load a save and start playing, then try again.'],
+bytes_differ:['The game code here is not what this cheat expects.','Usual causes: another cheat program already changed it, the game file is modified, or the cheat file is wrong. Close other cheat programs, restart the game and try again. If it stays, use the same cheat by another author.'],
+conflict_active:['Another cheat is using the same place in the game.','Switch that cheat off first.'],
+conflict:['Another cheat is using the same place in the game.','Switch off the cheat named below first. Do not mix cheats by different authors for the same effect.'],
+dependency_loop:['The cheat file is contradictory.','Use the same cheat by another author.'],
+invalid_definition:['The cheat file is damaged here.','Update the cheats, or use another author\'s version.'],
+bad_offset:['The cheat file is damaged here.','Update the cheats, or use another author\'s version.'],
+bad_bytes:['The cheat file is damaged here.','Update the cheats, or use another author\'s version.'],
+bad_xml:['The cheat file is damaged.','Update the cheats, or use another file.'],bad_json:['The cheat file is damaged.','Update the cheats, or use another file.'],
+bad_zip:['The ZIP file is damaged.','Copy it again.'],mc4_decrypt:['This MC4 file uses an unknown encryption.','Use the JSON or SHN version.'],
+no_entries:['This entry contains no changes. It is probably a heading.','Nothing to do.'],no_cheats:['The file contains no cheats.','Use another file.'],too_many_entries:['The cheat is too large.','Use another version.'],
+unsupported_format:['This file type is not supported.','Supported: JSON, SHN, MC4, and ZIP files of them.'],no_title_id:['The file does not say which game it is for.','Put the title ID in the file name, for example PPSA12345_01.000.000.json.'],unsafe_name:['The file name has unusual characters.','Rename it with letters, digits, dots and dashes.'],too_large:['The file is too large.','Use another file.'],
+read_failed:['The game memory could not be read here.','Keep playing for a moment and try again.'],
+write_failed:['The change could not be written.','Nothing was left half done. Keep playing for a moment and try again. If it happens for every cheat, your firmware may block it: see Diagnostics.'],
+verify_failed:['The change did not take effect.','It was undone. Restart the game before trying again.'],
+failed_before:['This cheat failed a check earlier in this game session.','Restart the game before trying again.'],
+original_unknown:['The original game code for this cheat is not known.','Restart the game to remove it.'],
+partly_restored:['Some cheats could not be switched off.','Restart the game to remove everything.'],
+unknown_cheat:['This cheat is no longer in the collection.','Open the game page again.'],preset_partly:['Some cheats of the preset could not be switched on.','Open each cheat to see why.'],
+no_connection:['No connection to the internet.','Check the network. If it works elsewhere, your DNS settings may block GitHub: switch on Compatible downloads in Settings.'],no_connection_compat:['GitHub cannot be reached, not even with Compatible downloads.','Check that the console is online. Diagnostics shows the exact error. You can also import cheats from a USB drive.'],
+rate_limited:['GitHub allows only a few requests per hour.','Try again in an hour.'],server_error:['The source is not reachable right now.','Try again later.'],not_found:['The repository or file does not exist.','Check the name and branch.'],bad_listing:['The source sent an unexpected answer.','Try again later.'],
+checksum_mismatch:['The downloaded file is not the one the repository lists.','It was thrown away. Try again later.'],cancelled:['Stopped.',''],already_running:['An update is already running.','Wait until it ends.'],
+bad_source:['This source is not valid.','Use the form owner/repository and an existing branch.'],usb_nothing_found:['No cheat files on USB.','Put JSON, SHN, MC4 or ZIP files in a folder named "cheathub" on the drive.'],
+no_channel:['No release repository is set.','Enter one below to check for new versions.'],tile_all:['Your firmware has no command to add just one icon.',''],tile_failed:['The icon could not be added.','Start cheathub.elf in Payload Manager again whenever you want to open this page. The reason is in the log under Diagnostics.'],
+no_thread:['The update could not be started.','Stop Cheat Hub in Settings and start it again.'],
+pin_wrong:['Wrong PIN.','Look at the console again. The PIN changes.'],pin_wait:['Too many attempts.','Wait one minute.'],forbidden:['Not allowed.',''],bad_request:['This did not work.','Reload the page.']}};
+const AR={
+home:'الرئيسية',mine:'ألعابي',playing:'اللعبة الحالية',all:'كل الألعاب',favs:'المفضلة',updates:'تحديث الغش',diag:'التشخيص',settings:'الإعدادات',
+noGame:'لا توجد لعبة تعمل الآن',noGameHint:'شغّل لعبة ثم ارجع إلى هنا. ستبقى اللعبة مفتوحة في الخلفية.',
+open:'فتح الغش',allOff:'إيقاف الكل',active:'{0} مفعّل',starting:'ما زالت اللعبة قيد التحميل.',
+sGames:'الألعاب الموجودة',sWith:'ألعاب لها غش',sFiles:'ملفات الغش',sWorked:'غش نجح هنا',sLast:'آخر تحديث',never:'لم يحدث',
+recent:'لعبت مؤخراً',withCheats:'جاهز لألعابك',emptyDb:'لم يتم تنزيل أي غش بعد',emptyDbHint:'نزّل الغش الخاص بالألعاب الموجودة على هذا الجهاز فقط، ولن يُنزَّل شيء آخر.',getMine:'تنزيل الغش لألعابي',
+search:'بحث',fAll:'الكل',fCheats:'لها غش',fFav:'المفضلة',fRecent:'لعبت مؤخراً',fInternal:'داخلي',fM2:'قرص M.2',fUsb:'USB',
+noGames:'لم يتم العثور على ألعاب',noGamesHint:'ثبّت لعبة أو اربطها أولاً ثم أعد الفحص.',scan:'فحص من جديد',nothing:'لا توجد نتائج.',more:'عرض المزيد',
+files:'{0} ملف غش',exactN:'لإصدارك',noFiles:'لا يوجد غش',otherVer:'لإصدارات أخرى فقط',notMounted:'غير مربوطة',
+version:'الإصدار',platform:'المنصة',region:'المنطقة',storage:'التخزين',format:'الصيغة',path:'المكان',titleId:'معرّف اللعبة',
+internal:'التخزين الداخلي',usb:'تخزين USB',m2:'قرص M.2',pkg:'حزمة مثبتة',folder:'مجلد',other:'أخرى',image:'صورة {0}',
+running:'تعمل الآن',notRunning:'لا تعمل',startFirst:'شغّل هذه اللعبة لتفعيل الغش.',
+updGame:'تحديث هذه اللعبة',noCheats:'لا يوجد غش لهذه اللعبة بعد',noCheatsHint:'جرّب التحديث، أو استورد ملفاً من الهاتف أو الكمبيوتر أو USB.',
+wrongVer:'هذا الغش مخصص لإصدارات أخرى من اللعبة',wrongVerHint:'لديك {0}. الملفات مخصصة للإصدارات: {1}. يعمل الغش فقط عندما يكون كود اللعبة نفسه.',
+showOther:'عرض غش الإصدارات الأخرى ({0})',
+verified:'متوافق ومؤكد',exact:'الإصدار مطابق، لم يُختبر بشكل مستقل',potential:'قد يكون متوافقاً',incompatible:'غير متوافق',unsupported:'صيغة غير مدعومة',unknown:'التوافق غير معروف',
+worked:'نجح هنا',suspect:'أُغلقت اللعبة بعد استخدامه',once:'تغيير لمرة واحدة',partial:'مفعّل جزئياً',
+cat_all:'الكل',cat_master:'الأكواد الرئيسية',cat_damage:'الضرر',cat_health:'الصحة',cat_stamina:'التحمل',cat_mana:'السحر',cat_ammo:'الذخيرة',cat_money:'المال',cat_xp:'الخبرة',cat_cooldown:'وقت الانتظار',cat_items:'الأغراض',cat_movement:'الحركة',cat_other:'أخرى',
+needs:'يحتاج إلى',conflictsWith:'لا يعمل مع',author:'المؤلف',source:'المصدر',patches:'تغييرات الذاكرة',forVer:'مخصص للإصدار',desc:'الوصف',cheatId:'معرّف الغش',why:'السبب',
+onAlso:'تم أيضاً تفعيل: {0}',offAlso:'تم أيضاً إيقاف: {0}',isOn:'تم تفعيل {0}',isOff:'تم إيقاف {0}',allOffDone:'تم إيقاف كل الغش',
+presets:'المجموعات المحفوظة',savePreset:'حفظ المفعّل الآن',presetName:'اسم المجموعة',apply:'تطبيق',del:'حذف',presetDone:'تم تطبيق المجموعة',presetSaved:'تم حفظ المجموعة',
+auto:'إعادة تفعيل الغش الخاص بي تلقائياً',autoHint:'فقط الغش الذي نجح هنا من قبل على نفس إصدار اللعبة. يجب أيضاً تفعيل الخيار الرئيسي في الإعدادات.',
+cancel:'إلغاء',close:'إغلاق',ok:'حسناً',retry:'إعادة المحاولة',cont:'استخدمه على أي حال',fix:'ما الحل',detail:'التفاصيل',
+updMine:'الألعاب المثبتة',updMineHint:'الخيار الموصى به. فقط الألعاب الموجودة على هذا الجهاز.',updAll:'كل شيء',updAllHint:'المجموعة الكاملة للاستخدام بدون إنترنت. يستغرق وقتاً أطول.',
+updRunning:'جارٍ التحديث',updStop:'إيقاف',lastMine:'آخر تحديث ناجح: {0}',
+r_ok:'اكتمل التحديث',r_partial:'اكتمل، لكن بعض المصادر فشلت',r_failed:'فشل التحديث. لم يتغير الغش الموجود لديك.',r_cancelled:'تم إيقاف التحديث',r_no_sources:'كل المصادر متوقفة',
+newN:'جديد',updN:'محدّث',rejN:'غير صالح',upToDate:'كل شيء محدّث بالفعل.',
+sources:'المصادر',sourcesHint:'الغش من صنع مؤلفيه. ينزّله Cheat Hub من هذه المجموعات العامة.',addSource:'إضافة مستودع GitHub',repo:'owner/repository',branch:'الفرع',folderOpt:'المجلد (اختياري)',remove:'إزالة',clearSrc:'حذف ملفاته',
+import:'استيراد',importHint:'اختر ملف JSON أو SHN أو MC4 أو ZIP. من USB: ضع الملفات في مجلد باسم "cheathub" على القرص.',importFile:'اختيار ملف',importUsb:'استيراد من USB',imported:'{0} جديد، {1} محدّث، {2} غير صالح',
+dOk:'كل ما يلزم يعمل',service:'الخدمة',sRun:'تعمل، الإصدار {0}',kernel:'الوصول إلى ذاكرة اللعبة',kYes:'متاح',firmware:'نظام الجهاز',store:'مساحة Cheat Hub',sYes:'قابلة للكتابة',sNo:'غير قابلة للكتابة. تحقق من المساحة الفارغة.',
+progs:'برامج أخرى موجودة',progsHint:'برنامجان يغيّران نفس اللعبة قد يفسد كل منهما عمل الآخر. استخدم واحداً فقط.',progCheat:'يغيّر ذاكرة اللعبة أيضاً',none:'لا يوجد',log:'السجل',
+lang:'اللغة',autoMain:'التفعيل التلقائي',autoMainHint:'متوقف افتراضياً. يجب أيضاً تفعيله لكل لعبة.',
+lan:'الوصول من الهاتف والكمبيوتر',lanHint:'يسمح لأجهزة شبكتك المنزلية بفتح Cheat Hub. متوقف افتراضياً.',lanOpen:'افتح على الجهاز الآخر',lanPin:'وأدخل هذا الرمز',forget:'نسيان كل الأجهزة',forgot:'تمت إزالة كل الأجهزة',localOnly:'يمكن تغييره من جهاز PS5 فقط.',
+compat:'تنزيل متوافق',compatTry:'التفعيل والمحاولة مجدداً',compatHint:'استخدمه فقط إذا فشل التحديث برسالة "لا يوجد اتصال" رغم أن الإنترنت يعمل. عندها لا يتم التحقق من هوية الاتصال، لكن تبقى مقارنة الملفات بقائمة المستودع.',
+app:'إصدار Cheat Hub',appHint:'تُثبَّت الإصدارات الجديدة يدوياً، راجع الدليل. يبقى الغش والإعدادات كما هي.',appRepo:'مستودع الإصدارات (owner/name)',check:'تحقق الآن',checkStart:'التحقق عند فتح Cheat Hub',newer:'الإصدار {0} متاح',latest:'لديك أحدث إصدار',
+tile:'أيقونة الشاشة الرئيسية',tileHint:'تجدها في قسم الوسائط بجانب الألعاب. أضفها مجدداً إذا اختفت.',tileDo:'إضافة الأيقونة',tileOk:'تم. انظر في قسم الوسائط بعد دقيقة.',tileNone:'أضف Cheat Hub إلى الشاشة الرئيسية',tileNoneHint:'الأيقونة غير موجودة بعد. إلى ذلك الحين، شغّل cheathub.elf مجدداً من Payload Manager لفتح هذه الصفحة.',tileAsk:'إضافة الأيقونة؟',tileAsk1:'لا يوجد في نظام جهازك أمر لإضافة أيقونة واحدة فقط. الطريقة الوحيدة هي أن يمر PS5 على كل العناوين المثبتة ويسجّل الجديد منها.',tileAsk2:'يضيف Payload Manager أيقونته بالطريقة نفسها. لن يُعاد تثبيت ألعابك. أغلق اللعبة أولاً.',
+quit:'إيقاف Cheat Hub',quitHint:'يبقى الغش المفعّل حتى تُغلق اللعبة.',quitDo:'إيقاف',
+dead:'Cheat Hub لا يعمل',deadHint:'الأيقونة سليمة، لكن البرنامج نفسه لا يعمل. يجب تشغيله بعد كل إعادة تشغيل للجهاز.',
+dead1:'شغّل الجيلبريك كالمعتاد.',dead2:'افتح Payload Manager وشغّل cheathub.elf.',dead3:'ستكمل هذه الصفحة تلقائياً.',deadTip:'لتجنب هذه الخطوة، أضف cheathub.elf مرة واحدة إلى قائمة Autoload في Payload Manager.',waiting:'في انتظار Cheat Hub',
+pair:'ربط هذا الجهاز',pairHint:'على PS5 افتح Cheat Hub ثم الإعدادات، وأدخل الرمز الظاهر هناك.',connect:'ربط',
+favEmpty:'لا توجد مفضلات بعد',favHint:'اضغط على النجمة بجانب أي غش لحفظه هنا.',favN:'{0} مفضلة',
+R:{
+game_not_running:['اللعبة لا تعمل.','شغّل اللعبة وانتظر حتى تتمكن من اللعب، ثم فعّل الغش.'],
+other_game_running:['هناك لعبة أخرى تعمل.','افتح غش اللعبة الظاهرة في "اللعبة الحالية".'],
+game_not_ready:['ما زالت اللعبة قيد التحميل.','انتظر حتى تتمكن من تحريك الشخصية ثم حاول مجدداً.'],
+game_closed:['أُغلقت اللعبة أثناء تفعيل الغش.','شغّل اللعبة من جديد.'],
+no_kernel_access:['لا يملك Cheat Hub وصولاً إلى ذاكرة اللعبة.','شغّل الجيلبريك مجدداً ثم شغّل Cheat Hub.'],
+firmware_unsupported:['هذا الإصدار من Cheat Hub لا يعرف نظام جهازك.','استخدم إصداراً مخصصاً لنظامك. لم يتغير شيء.'],
+version_mismatch:['هذا الغش مخصص لإصدار آخر من اللعبة.','حدّث الغش، أو استخدم إصدار اللعبة المخصص له.'],
+version_unknown:['تعذرت قراءة إصدار لعبتك.','شغّل اللعبة، وسيظهر إصدارها.'],
+needs_confirmation:['هذا الغش مخصص لإصدار آخر، لكن كود اللعبة في مكانه متطابق.','سيعمل على الأرجح، لكن لم يختبره أحد على إصدارك. احفظ لعبتك أولاً.'],
+other_version:['مخصص لإصدار آخر، لكن كود اللعبة في مكانه متطابق.','يمكنك تجربته. احفظ لعبتك أولاً.'],
+module_not_loaded:['الجزء الذي يغيّره هذا الغش لم يتم تحميله بعد.','حمّل حفظاً وابدأ اللعب ثم حاول مجدداً.'],
+bytes_differ:['كود اللعبة هنا ليس كما يتوقعه هذا الغش.','الأسباب المعتادة: برنامج غش آخر غيّره، أو ملف اللعبة معدّل، أو ملف الغش خاطئ. أغلق برامج الغش الأخرى وأعد تشغيل اللعبة وحاول مجدداً. إذا استمر ذلك، استخدم نفس الغش من مؤلف آخر.'],
+conflict_active:['غش آخر يستخدم نفس المكان في اللعبة.','أوقف ذلك الغش أولاً.'],
+conflict:['غش آخر يستخدم نفس المكان في اللعبة.','أوقف الغش المذكور أدناه أولاً. لا تخلط غش مؤلفين مختلفين لنفس التأثير.'],
+dependency_loop:['ملف الغش متناقض.','استخدم نفس الغش من مؤلف آخر.'],
+invalid_definition:['ملف الغش تالف هنا.','حدّث الغش، أو استخدم نسخة مؤلف آخر.'],bad_offset:['ملف الغش تالف هنا.','حدّث الغش، أو استخدم نسخة مؤلف آخر.'],bad_bytes:['ملف الغش تالف هنا.','حدّث الغش، أو استخدم نسخة مؤلف آخر.'],
+bad_xml:['ملف الغش تالف.','حدّث الغش، أو استخدم ملفاً آخر.'],bad_json:['ملف الغش تالف.','حدّث الغش، أو استخدم ملفاً آخر.'],
+bad_zip:['ملف ZIP تالف.','انسخه من جديد.'],mc4_decrypt:['ملف MC4 هذا يستخدم تشفيراً غير معروف.','استخدم نسخة JSON أو SHN.'],
+no_entries:['هذا العنصر لا يحتوي على تغييرات، وهو غالباً عنوان فقط.','لا يلزم شيء.'],no_cheats:['الملف لا يحتوي على غش.','استخدم ملفاً آخر.'],too_many_entries:['هذا الغش كبير جداً.','استخدم نسخة أخرى.'],
+unsupported_format:['نوع الملف غير مدعوم.','المدعوم: JSON و SHN و MC4 وملفات ZIP منها.'],no_title_id:['الملف لا يذكر اللعبة المخصص لها.','ضع معرّف اللعبة في اسم الملف، مثل PPSA12345_01.000.000.json.'],unsafe_name:['اسم الملف يحتوي على رموز غير معتادة.','أعد تسميته بأحرف إنجليزية وأرقام ونقاط وشرطات.'],too_large:['الملف كبير جداً.','استخدم ملفاً آخر.'],
+read_failed:['تعذرت قراءة ذاكرة اللعبة هنا.','تابع اللعب قليلاً ثم حاول مجدداً.'],
+write_failed:['تعذرت كتابة التغيير.','لم يبقَ أي تغيير ناقص. تابع اللعب قليلاً ثم حاول مجدداً. إذا حدث ذلك مع كل غش فقد يكون نظام جهازك يمنعه: راجع التشخيص.'],
+verify_failed:['لم يُطبَّق التغيير.','تم التراجع عنه. أعد تشغيل اللعبة قبل المحاولة مجدداً.'],
+failed_before:['فشل فحص هذا الغش سابقاً في جلسة اللعب هذه.','أعد تشغيل اللعبة قبل المحاولة مجدداً.'],
+original_unknown:['كود اللعبة الأصلي لهذا الغش غير معروف.','أعد تشغيل اللعبة لإزالته.'],
+partly_restored:['تعذر إيقاف بعض الغش.','أعد تشغيل اللعبة لإزالة كل شيء.'],
+unknown_cheat:['لم يعد هذا الغش موجوداً.','افتح صفحة اللعبة مجدداً.'],preset_partly:['تعذر تفعيل بعض غش المجموعة.','افتح كل غش لمعرفة السبب.'],
+no_connection:['لا يوجد اتصال بالإنترنت.','تحقق من الشبكة. إذا كانت تعمل، فقد تحجب إعدادات DNS موقع GitHub: فعّل "تنزيل متوافق" في الإعدادات.'],no_connection_compat:['تعذر الوصول إلى GitHub حتى مع "تنزيل متوافق".','تأكد من اتصال الجهاز بالإنترنت. يعرض التشخيص الخطأ بالتحديد. يمكنك أيضاً استيراد الغش من USB.'],
+rate_limited:['يسمح GitHub بعدد قليل من الطلبات كل ساعة.','حاول بعد ساعة.'],server_error:['تعذر الوصول إلى المصدر الآن.','حاول لاحقاً.'],not_found:['المستودع أو الملف غير موجود.','تحقق من الاسم والفرع.'],bad_listing:['أرسل المصدر رداً غير متوقع.','حاول لاحقاً.'],
+checksum_mismatch:['الملف الذي تم تنزيله ليس هو المذكور في المستودع.','تم حذفه. حاول لاحقاً.'],cancelled:['تم الإيقاف.',''],already_running:['هناك تحديث يعمل بالفعل.','انتظر حتى ينتهي.'],
+bad_source:['هذا المصدر غير صالح.','استخدم الشكل owner/repository وفرعاً موجوداً.'],usb_nothing_found:['لا توجد ملفات غش على USB.','ضع ملفات JSON أو SHN أو MC4 أو ZIP في مجلد باسم "cheathub" على القرص.'],
+no_channel:['لم يتم تحديد مستودع الإصدارات.','أدخل واحداً بالأسفل للتحقق من الإصدارات الجديدة.'],tile_all:['لا يوجد في نظام جهازك أمر لإضافة أيقونة واحدة فقط.',''],tile_failed:['تعذرت إضافة الأيقونة.','شغّل cheathub.elf مجدداً من Payload Manager كلما أردت فتح هذه الصفحة. السبب موجود في السجل ضمن التشخيص.'],
+no_thread:['تعذر بدء التحديث.','أوقف Cheat Hub من الإعدادات ثم شغّله من جديد.'],
+pin_wrong:['الرمز غير صحيح.','انظر إلى جهاز PS5 مجدداً، فالرمز يتغير.'],pin_wait:['محاولات كثيرة.','انتظر دقيقة واحدة.'],forbidden:['غير مسموح.',''],bad_request:['لم تنجح العملية.','أعد تحميل الصفحة.']}};
+let W=EN;
+const t=(k,...a)=>(W[k]===undefined?EN[k]===undefined?k:EN[k]:W[k]).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const why=c=>(W.R[c]||EN.R[c]||[c,'']);
+
+/* ------------------------------------------------------------------ helpers */
+const $=s=>document.querySelector(s);
+/* Text always goes in as text nodes: cheat names come from strangers. */
+function h(tag,a,...kids){
+  const e=document.createElement(tag);
+  for(const k in a||{}){
+    const v=a[k];
+    if(v===null||v===undefined||v===false)continue;
+    if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else if(k==='cls')e.className=v;
+    else e.setAttribute(k,v===true?'':v);
+  }
+  kids.flat(3).forEach(c=>{if(c!==null&&c!==undefined&&c!==false)e.append(c.nodeType?c:String(c))});
+  return e;
+}
+const btn=(label,fn,cls,k)=>h('button',{type:'button',cls:'btn '+(cls||''),onclick:fn,'data-k':k||label},label);
+const name=s=>h('span',{dir:'auto'},s);
+const date=s=>s?new Date(s*1000).toLocaleString(S.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'}):t('never');
+async function api(path,body,raw){
+  const o=body===undefined?{}:{method:'POST',headers:{'X-CheatHub':'1'},body:raw?body:JSON.stringify(body)};
+  const r=await fetch('/api/'+path,Object.assign({cache:'no-store',credentials:'same-origin'},o));
+  if(r.status===401&&path!=='pair'){S.pair=true;throw new Error('pair')}
+  return r.json();
+}
+const S={st:null,games:null,titles:null,page:null,lang:'en',filter:{},dead:false,pair:false,shown:80};
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},4500)}
+
+/* ------------------------------------------------------------------ dialog */
+let back=null;
+function dialog(title,body,buttons){
+  if($('#modal').hidden)back=keyOf(document.activeElement);
+  $('#card').replaceChildren(h('h2',{id:'mt',dir:'auto'},title),h('div',null,body),h('div',{cls:'row'},buttons||btn(t('close'),closeDialog,'go')));
+  $('#modal').hidden=false;
+  const f=$('#card input')||$('#card .go')||$('#card button');
+  if(f)f.focus();
+}
+function closeDialog(){$('#modal').hidden=true;focusKey(back)}
+function explain(code,detail,title,buttons){
+  const r=why(code);
+  dialog(title||r[0],[title&&h('p',null,r[0]),r[1]&&[h('p',{cls:'dim small'},t('fix')),h('p',null,r[1])],detail&&h('p',{cls:'dim small',dir:'auto'},t('detail')+': '+detail)],buttons);
+}
+
+/* ------------------------------------------------------------------ pages */
+const PAGES=['home','mine','playing','all','favs','updates','diag','settings'];
+function nav(){
+  const cur=S.page==='game'?S.from||'mine':S.page;
+  $('#nav').replaceChildren(h('div',{cls:'brand'},h('img',{src:'/icon.png',alt:''}),'Cheat Hub'),
+    ...PAGES.map(p=>h('button',{type:'button','data-k':'nav-'+p,'aria-current':p===cur?'page':null,onclick:()=>go(p)},t(p),
+      p==='playing'&&S.st&&S.st.playing.running&&h('i',{cls:'dot'}))),
+    h('div',{cls:'ver dim small'},S.st?'v'+S.st.version:''));
+}
+function go(p,tid){location.hash=p+(tid?'/'+tid:'')}
+const initials=n=>n.replace(/[^\p{L}\p{N} ]/gu,'').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+function cover(g){
+  const box=h('div',{cls:'cover','aria-hidden':'true'},initials(g.name||g.id));
+  if(g.installed!==undefined||g.running){
+    const i=new Image();i.alt='';i.className='cover';
+    i.onload=()=>box.replaceWith(i);i.src='/api/cover?tid='+g.id;
+  }
+  return box;
+}
+function tile(g,sub){
+  return h('button',{type:'button',cls:'tile','data-k':'g-'+g.id,onclick:()=>{S.from=S.page;go('game',g.id)}},cover(g),h('span',{cls:'name',dir:'auto'},g.name||g.id),h('span',{cls:'small dim'},sub||gameSub(g)));
+}
+const gameSub=g=>!g.files?t('noFiles'):g.exact?t('files',g.files)+', '+t('exactN'):g.version?t('otherVer'):t('files',g.files);
+function hero(){
+  const p=S.st.playing;
+  if(!p.running)return h('div',{cls:'hero'},h('div',{cls:'cover','aria-hidden':'true'},'–'),h('div',null,h('h1',null,t('noGame')),h('p',{cls:'dim'},t('noGameHint'))),h('div'));
+  return h('div',{cls:'hero'},cover(p),h('div',null,h('p',{cls:'small dim'},t('playing')),h('h1',{dir:'auto'},p.name),
+    h('p',{cls:'dim num'},p.id+'  '+p.version),h('p',null,!p.ready?t('starting'):gameSub(p),p.active?', '+t('active',p.active):'')),
+    h('div',null,btn(t('open'),()=>{S.from='playing';go('game',p.id)},'go'),p.active?btn(t('allOff'),allOff,'stop'):null));
+}
+async function games(force){if(!S.games||force)S.games=await api('games'+(force?'?refresh=1':''));return S.games}
+const recent=l=>l.filter(g=>S.st.last[g.id]).sort((a,b)=>S.st.last[b.id]-S.st.last[a.id]);
+
+const V={
+async home(){
+  const g=await games(),w=g.filter(x=>x.files),r=recent(g).slice(0,8),u=S.st.updated||{};
+  const stat=(v,k)=>h('div',null,h('b',{cls:'num'},v),h('span',{cls:'small dim'},t(k)));
+  return[hero(),h('div',{cls:'stats'},stat(g.length,'sGames'),stat(w.length,'sWith'),stat(S.st.db.files,'sFiles'),stat(S.st.worked,'sWorked'),
+      h('div',null,h('b',{style:'font-size:1rem;padding:.4rem 0'},date(u.any)),h('span',{cls:'small dim'},t('sLast')))),
+    S.st.tile?null:h('div',{cls:'panel',style:'margin-top:1.4rem'},h('h3',null,t('tileNone')),h('p',{cls:'dim',style:'margin:.4rem 0 .9rem'},t('tileNoneHint')),btn(t('tileDo'),()=>addTile())),
+    S.st.db.files?null:h('div',{cls:'panel',style:'margin-top:1.4rem'},h('h3',null,t('emptyDb')),h('p',{cls:'dim',style:'margin:.4rem 0 .9rem'},t('emptyDbHint')),btn(t('getMine'),()=>startUpdate('installed'),'go')),
+    r.length?[h('h2',null,t('recent')),h('div',{cls:'grid'},r.map(x=>tile(x)))]:null,
+    w.length?[h('h2',null,t('withCheats')),h('div',{cls:'grid'},w.slice(0,16).map(x=>tile(x)))]:null];
+},
+async mine(){
+  const g=await games(),F=['fAll','PS5','PS4','fCheats','fFav','fRecent','fInternal','fM2','fUsb'],f=S.filter.mine||'fAll';
+  const test={fAll:()=>1,PS5:x=>x.platform==='PS5',PS4:x=>x.platform==='PS4',fCheats:x=>x.files,fFav:x=>S.st.favs[x.id],fRecent:x=>S.st.last[x.id],fInternal:x=>x.location==='internal',fM2:x=>x.location==='m2',fUsb:x=>x.location==='usb'}[f];
+  let l=match(g.filter(test),S.filter.q);
+  l=f==='fRecent'?recent(l):l.sort((a,b)=>a.name.localeCompare(b.name));
+  return[h('div',{cls:'row'},h('h1',{cls:'grow'},t('mine')),btn(t('scan'),async()=>{await games(true);render()})),searchBox(),chips(F,f,x=>{S.filter.mine=x;render()},x=>x[0]==='f'?t(x):x),
+    l.length?h('div',{cls:'grid'},l.map(x=>tile(x,x.installed?null:t('notMounted')))):g.length?h('p',{cls:'dim'},t('nothing')):empty('noGames','noGamesHint')];
+},
+async playing(){
+  const p=S.st.playing;
+  if(!p.running)return hero();
+  return V.game(p.id);
+},
+async all(){
+  if(!S.titles)S.titles=(await api('titles')).sort((a,b)=>(a.name||'~').localeCompare(b.name||'~'));
+  const l=match(S.titles,S.filter.q);
+  return[h('h1',null,t('all')),searchBox(),l.length?h('div',{cls:'grid',style:'margin-top:1rem'},l.slice(0,S.shown).map(x=>tile(x,x.id))):S.titles.length?h('p',{cls:'dim',style:'margin-top:1rem'},t('nothing')):empty('emptyDb','emptyDbHint',btn(t('getMine'),()=>startUpdate('installed'),'go')),
+    l.length>S.shown?h('p',{style:'margin-top:1.4rem'},btn(t('more'),()=>{S.shown+=80;render()})):null];
+},
+async favs(){
+  const g=await games(),ids=Object.keys(S.st.favs);
+  if(ids.length&&!S.titles)S.titles=await api('titles');
+  return[h('h1',null,t('favs')),ids.length?h('div',{cls:'grid',style:'margin-top:1.2rem'},ids.map(id=>tile(g.find(x=>x.id===id)||S.titles.find(x=>x.id===id)||{id,name:id},t('favN',S.st.favs[id])))):empty('favEmpty','favHint')];
+},
+async game(tid){
+  const d=await api('game?tid='+tid),g=d.game,p=S.st.playing,run=p.running&&p.id===tid;
+  S.sig=sig();
+  const own=d.cheats.filter(c=>c.exact||!d.version),rest=d.cheats.filter(c=>!c.exact&&d.version);
+  const pool=S.filter.other||(!own.length&&rest.some(c=>c.compat==='potential'))?d.cheats:own;
+  const cats=['all'].concat([...new Set(pool.map(c=>c.cat))].sort());
+  const cat=cats.includes(S.filter.cat)?S.filter.cat:'all';
+  let l=match(pool,S.filter.cq).filter(c=>cat==='all'||c.cat===cat);
+  l.sort((a,b)=>(b.fav-a.fav)||(b.exact-a.exact));
+  const fmt=g.format?(t(g.format)!==g.format?t(g.format):t('image',g.format)):'';
+  return[
+    h('div',{cls:'hero'},cover(g),h('div',null,h('h1',{dir:'auto'},g.name),h('p',{cls:'num dim',style:'margin:.3rem 0 .6rem'},[g.id,d.version,g.platform,g.region].filter(Boolean).join('   ')),
+      h('p',null,h('span',{cls:'tag '+(run?'good':'')},run?t('running'):t('notRunning')),g.location&&h('span',{cls:'tag'},t(g.location)),fmt&&h('span',{cls:'tag'},fmt),g.installed===false&&h('span',{cls:'tag warn'},t('notMounted')))),
+      h('div',null,btn(t('updGame'),()=>startUpdate('title',tid)),run&&d.cheats.some(c=>c.state==='on'||c.state==='partial')?btn(t('allOff'),allOff,'stop'):null)),
+    S.st.blocked?h('div',{cls:'panel',style:'margin-top:1rem'},h('b',null,why(S.st.blocked)[0]),h('p',{cls:'dim'},why(S.st.blocked)[1])):null,
+    !run&&d.cheats.length?h('p',{cls:'dim',style:'margin-top:1rem'},t('startFirst')):null,
+    !d.cheats.length?empty('noCheats','noCheatsHint',btn(t('updGame'),()=>startUpdate('title',tid),'go'),btn(t('import'),()=>go('updates'))):[
+    !own.length?h('div',{cls:'panel',style:'margin-top:1rem'},h('b',null,t('wrongVer')),h('p',{cls:'dim'},t('wrongVerHint',d.version,Object.keys(d.versions).filter(Boolean).join(', ')))):null,
+    pool.length?[h('div',{style:'margin-top:1.2rem'},searchBox('cq')),chips(cats,cat,x=>{S.filter.cat=x;render()},x=>t('cat_'+x)),
+      l.length?h('div',{cls:'list'},l.map(c=>cheatRow(c,tid,run,d.version))):h('p',{cls:'dim'},t('nothing'))]:null,
+    rest.length&&pool!==d.cheats?h('p',{style:'margin-top:1rem'},btn(t('showOther',rest.length),()=>{S.filter.other=true;render()})):null,
+    own.length?h('div',{cls:'panel',style:'margin-top:1.4rem'},
+      h('div',{cls:'opt'},h('div',{cls:'grow'},h('b',null,t('presets')),h('div',{cls:'row',style:'margin-top:.6rem'},Object.keys(d.presets).map(n=>h('span',{cls:'row',style:'margin-inline-end:1rem'},
+          h('button',{type:'button',cls:'btn',dir:'auto','data-k':'p-'+n,onclick:()=>applyPreset(tid,n)},t('apply')+': '+n),
+          h('button',{type:'button',cls:'btn stop','data-k':'pd-'+n,'aria-label':t('del')+' '+n,onclick:async()=>{await api('preset',{tid,name:n,action:'delete'});render()}},t('del')))),
+          run&&btn(t('savePreset'),()=>savePreset(tid))))),
+      h('div',{cls:'opt'},h('div',{cls:'grow'},h('b',null,t('auto')),h('p',{cls:'small dim'},t('autoHint'))),sw(d.auto,t('auto'),async on=>{await api('auto',{tid,on});render()},'auto'))):null],
+    g.path?h('details',{style:'margin-top:1.4rem'},h('summary',{cls:'dim'},t('detail')),h('dl',{style:'margin-top:.7rem'},kv('titleId',g.id),kv('version',d.version),kv('platform',g.platform),kv('region',g.region),kv('storage',t(g.location)),kv('format',fmt),kv('path',g.path))):null];
+},
+async updates(){
+  const src=await api('sources'),u=S.st.update,up=S.st.updated||{};
+  return[h('h1',null,t('updates')),h('p',{cls:'dim',style:'margin:.4rem 0 1rem'},t('lastMine',date(up.any))),
+    h('div',{id:'job'},job(u)),
+    h('div',{cls:'panel'},h('div',{cls:'opt'},h('div',{cls:'grow'},h('b',null,t('updMine')),h('p',{cls:'small dim'},t('updMineHint'))),btn(t('updMine'),()=>startUpdate('installed'),'go')),
+      h('div',{cls:'opt'},h('div',{cls:'grow'},h('b',null,t('updAll')),h('p',{cls:'small dim'},t('updAllHint'))),btn(t('updAll'),()=>startUpdate('all')))),
+    h('h2',null,t('import')),h('div',{cls:'panel'},h('p',{cls:'dim',style:'margin-bottom:.9rem'},t('importHint')),
+      btn(t('importFile'),()=>$('#file').click()),h('input',{id:'file',type:'file',hidden:true,onchange:e=>e.target.files[0]&&importFile(e.target.files[0])}),btn(t('importUsb'),async()=>imported(await api('importusb',{})))),
+    h('h2',null,t('sources')),h('p',{cls:'dim small',style:'margin-bottom:.7rem'},t('sourcesHint')),
+    h('div',{cls:'panel'},src.map((s,i)=>h('div',{cls:'opt'},h('div',{cls:'grow'},h('b',{dir:'auto'},s.name),h('p',{cls:'small dim',dir:'ltr',style:'text-align:start'},'github.com/'+s.repo+'  '+((S.st.db.sources||{})[s.id]||0))),
+        btn(t('clearSrc'),()=>confirmBox(t('clearSrc')+': '+s.name,async()=>{await api('sources/clear',{id:s.id});S.games=S.titles=null;await poll();render()}),'','c-'+s.id),
+        i>4&&btn(t('remove'),()=>saveSources(src.filter(x=>x!==s)),'stop','r-'+s.id),
+        sw(s.enabled,s.name,on=>{s.enabled=on;return saveSources(src)},'s-'+s.id))),
+      h('div',{cls:'opt'},btn(t('addSource'),()=>addSource(src))))];
+},
+async diag(){
+  const d=await api('diagnostics'),cheaty=d.programs.filter(p=>p.cheats);
+  const line=(k,good,v)=>h('div',{cls:'opt'},h('div',{cls:'grow'},t(k)),h('span',{cls:'tag '+(good?'good':'bad')},v));
+  return[h('div',{cls:'row'},h('h1',{cls:'grow'},t('diag')),btn(t('retry'),render)),
+    h('div',{cls:'panel',style:'margin-top:1rem'},!d.blocked&&d.storage?h('b',null,t('dOk')):null,
+      line('service',true,t('sRun',d.version)),line('kernel',!d.blocked,d.blocked?why(d.blocked)[0]:t('kYes')),d.blocked&&h('p',{cls:'dim'},why(d.blocked)[1]),
+      line('firmware',true,d.firmware),line('store',d.storage,d.storage?t('sYes'):t('sNo')),
+      line('playing',d.playing.running,d.playing.running?d.playing.id+' '+d.playing.version+' (pid '+d.playing.pid+')':t('noGame'))),
+    h('h2',null,t('progs')),h('div',{cls:'panel'},cheaty.length?h('p',{style:'color:var(--amber);margin-bottom:.6rem'},t('progsHint')):null,
+      d.programs.length?d.programs.map(p=>h('div',{cls:'opt'},h('div',{cls:'grow'},p.name+' ',h('span',{cls:'dim small'},p.process)),p.cheats&&h('span',{cls:'tag warn'},t('progCheat')))):h('p',{cls:'dim'},t('none'))),
+    h('h2',null,t('log')),h('div',{cls:'panel'},h('pre',{tabindex:0},d.log.slice(-120).join('\n')))];
+},
+async settings(){
+  const s=S.st.settings,set=async o=>{await api('settings',o);await poll();render()},loc=S.st.local;
+  const opt=(k,hint,ctl,extra)=>h('div',{cls:'opt'},h('div',{cls:'grow'},h('b',null,t(k)),h('p',{cls:'small dim'},t(hint)),extra),ctl);
+  const tog=k2=>(k=>sw(s[k],t(k2),on=>set({[k]:on}),'set-'+k));
+  return[h('h1',null,t('settings')),
+    h('div',{cls:'panel',style:'margin-top:1rem'},h('div',{cls:'opt'},h('b',{cls:'grow'},t('lang')),chips(['en','ar'],S.lang,x=>{setLang(x);set({lang:x})},x=>x==='ar'?'العربية':'English')),
+      opt('autoMain','autoMainHint',tog('autoMain')('auto')),
+      opt('lan','lanHint',loc?tog('lan')('lan'):h('span',{cls:'dim small'},t('localOnly')),
+        loc&&s.lan?h('div',{style:'margin-top:.8rem'},h('p',null,t('lanOpen')+' ',h('b',{dir:'ltr'},'http://'+(S.st.ip||'?')+':'+S.st.port)),h('p',null,t('lanPin')+' ',h('span',{cls:'pin',id:'pin'},S.st.pin)),btn(t('forget'),async()=>{await set({forgetDevices:true});toast(t('forgot'))})):null),
+      opt('compat','compatHint',tog('compat')('compatDownloads'))),
+    h('div',{cls:'panel'},h('div',{cls:'opt'},h('div',{cls:'grow'},h('b',null,t('app')+' '+S.st.version),h('p',{cls:'small dim',style:'margin-bottom:.7rem'},t('appHint')),
+        h('input',{type:'text',dir:'ltr',value:s.appRepo||'',placeholder:t('appRepo'),'aria-label':t('appRepo'),'data-k':'repo',onchange:e=>set({appRepo:e.target.value.trim()})})),btn(t('check'),()=>appCheck(true))),
+      h('div',{cls:'opt'},h('b',{cls:'grow'},t('checkStart')),tog('checkStart')('checkApp'))),
+    h('div',{cls:'panel'},opt('tile','tileHint',btn(t('tileDo'),()=>addTile())),
+      loc?opt('quit','quitHint',btn(t('quitDo'),()=>confirmBox(t('quit'),async()=>{await api('quit',{});poll()}),'stop')):null)];
+}};
+function kv(k,v){return v?[h('dt',null,t(k)),h('dd',{dir:'auto'},v)]:[]}
+function empty(a,b,...x){return h('div',{cls:'panel',style:'margin-top:1.2rem'},h('h3',null,t(a)),h('p',{cls:'dim',style:'margin:.4rem 0 .9rem'},t(b)),x)}
+const match=(l,q)=>{q=(q||'').trim().toLowerCase();return q?l.filter(x=>(x.name+' '+x.id+' '+(x.desc||'')).toLowerCase().includes(q)):l.slice()};
+function searchBox(k){
+  k=k||'q';let tm;
+  return h('input',{type:'search',placeholder:t('search'),'aria-label':t('search'),value:S.filter[k]||'','data-k':'search',oninput:e=>{clearTimeout(tm);S.filter[k]=e.target.value;S.shown=80;tm=setTimeout(render,250)}});
+}
+function chips(l,cur,fn,label){return h('div',{cls:'chips'},l.map(x=>h('button',{type:'button',cls:'chip','data-k':'f-'+x,'aria-pressed':String(x===cur),onclick:()=>fn(x)},label(x))))}
+function sw(on,label,fn,k,off){return h('button',{type:'button',cls:'sw',role:'switch','aria-checked':String(!!on),'aria-label':label,'data-k':k,disabled:off,onclick:e=>{if(e.currentTarget.classList.contains('busy'))return;e.currentTarget.classList.add('busy');fn(!on)}})}
+
+function cheatRow(c,tid,run,ver){
+  const on=c.state==='on'||c.state==='partial',dead=c.compat==='unsupported'||(c.compat==='incompatible'&&!on);
+  const cls={verified:'good',potential:'warn',incompatible:'bad',unsupported:'bad'}[c.compat]||'';
+  return h('div',{cls:'cheat'},
+    h('button',{type:'button',cls:'info','data-k':'i-'+c.id,onclick:()=>cheatInfo(c)},h('b',{dir:'auto'},c.name||'–'),h('div',{cls:'small',style:'margin-top:.2rem'},
+      h('span',{cls:'tag '+cls},t(c.compat)),c.worked&&h('span',{cls:'tag good'},t('worked')),c.suspect&&h('span',{cls:'tag warn'},t('suspect')),c.state==='partial'&&h('span',{cls:'tag warn'},t('partial')),c.button&&h('span',{cls:'tag'},t('once')),
+      !c.exact&&ver&&h('span',{cls:'tag num'},c.ver),c.why&&c.compat!=='verified'&&h('span',{cls:'dim'},why(c.why)[0]))),
+    h('button',{type:'button',cls:'star','data-k':'f-'+c.id,'aria-pressed':String(c.fav),'aria-label':t('favs')+': '+c.name,onclick:async()=>{await api('fav',{tid,id:c.id,on:!c.fav});await poll();render()}},c.fav?'★':'☆'),
+    run&&!dead?sw(on,c.name,x=>setCheat(tid,c,x),'t-'+c.id):btn('?',()=>run||dead?explain(c.why||'version_mismatch',c.badPatch?'#'+c.badPatch:'',c.name):explain('game_not_running','',c.name),'','t-'+c.id));
+}
+function cheatInfo(c){
+  dialog(c.name||'–',[c.desc&&h('p',{dir:'auto'},c.desc),h('dl',null,h('dt',null,t(c.compat)),h('dd',null,c.why?why(c.why)[0]+' '+why(c.why)[1]:''),
+    c.requires.length?kv('needs',c.requires.join(', ')):[],c.conflicts.length?kv('conflictsWith',c.conflicts.join(', ')):[],kv('forVer',c.ver),kv('author',c.author),kv('source',c.sources.join('\n')),kv('patches',String(c.patches)),kv('cheatId',c.id))]);
+}
+async function setCheat(tid,c,on,confirm){
+  const r=await api('cheat',{tid,id:c.id,on,confirm:!!confirm});
+  await poll();await render();
+  if(!r.ok&&r.reason==='needs_confirmation')explain(r.reason,r.detail,c.name,[btn(t('cancel'),closeDialog),btn(t('cont'),()=>{closeDialog();setCheat(tid,c,on,true)},'go')]);
+  else if(!r.ok)explain(r.reason,r.detail,c.name);
+  else toast(t(on?'isOn':'isOff',c.name)+(r.also.length?'. '+t(on?'onAlso':'offAlso',r.also.join(', ')):''));
+}
+async function allOff(){const r=await api('alloff',{});await poll();await render();r.ok?toast(t('allOffDone')):explain(r.reason,r.detail)}
+async function applyPreset(tid,n){const r=await api('preset',{tid,name:n,action:'apply'});await poll();await render();r.ok?toast(t('presetDone')):explain(r.reason,(r.results||[]).filter(x=>!x.ok).map(x=>why(x.reason)[0]).join(' '))}
+function savePreset(tid){
+  const i=h('input',{type:'text',maxlength:60,placeholder:t('presetName'),'aria-label':t('presetName'),'data-k':'pn'});
+  dialog(t('savePreset'),h('p',null,i),[btn(t('cancel'),closeDialog),btn(t('ok'),async()=>{if(!i.value.trim())return i.focus();const r=await api('preset',{tid,name:i.value.trim(),action:'save'});closeDialog();await render();r.ok?toast(t('presetSaved')):explain(r.reason)},'go')]);
+  i.focus();
+}
+function confirmBox(text,fn){dialog(text,'',[btn(t('cancel'),closeDialog),btn(t('ok'),()=>{closeDialog();fn()},'go')])}
+async function saveSources(list){const r=await api('sources',{list});await render();if(!r.ok)explain(r.reason)}
+function addSource(src){
+  const f=(k,v)=>h('input',{type:'text',dir:'ltr',placeholder:t(k),'aria-label':t(k),value:v||'',style:'margin-bottom:.7rem'}),a=f('repo'),b=f('branch','main'),c=f('folderOpt');
+  dialog(t('addSource'),[a,b,c],[btn(t('cancel'),closeDialog),btn(t('ok'),async()=>{
+    const repo=a.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/,'');closeDialog();
+    await saveSources(src.concat({id:repo.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,31),name:repo,repo,branch:b.value.trim(),path:c.value.trim(),enabled:true}));
+  },'go')]);
+}
+async function startUpdate(mode,tid){
+  const r=await api('update',{mode,tid:tid||''});
+  if(!r.ok)return explain(r.reason);
+  await poll();go('updates');if(S.page==='updates')render();
+}
+function job(u){
+  if(!u||!u.mode)return null;
+  if(u.running)return h('div',{cls:'panel'},h('div',{cls:'row'},h('b',{cls:'grow'},t('updRunning')+': '+(u.source||'')),btn(t('updStop'),()=>api('update/cancel',{}),'stop')),
+    h('div',{cls:'bar'},h('i',{style:'width:'+(u.total?Math.round(100*u.done/u.total):u.bytesTotal?Math.round(100*u.bytes/u.bytesTotal):4)+'%'})),
+    h('p',{cls:'small dim num'},u.total?u.done+' / '+u.total:u.bytes>1?(u.bytes/1048576).toFixed(1)+' MB':''));
+  const c=u.count||{},l=(k,w)=>u[k]&&u[k].length?h('details',null,h('summary',null,t(w)+': '+c[k]),h('ul',null,u[k].slice(0,60).map(x=>h('li',{dir:'auto'},x.info&&W.R[x.info]?x.name+': '+why(x.info)[0]:x.info+' ('+x.name+')')))):null;
+  return h('div',{cls:'panel'},h('b',null,t('r_'+u.result)),!c.added&&!c.updated&&u.result==='ok'?h('p',{cls:'dim'},t('upToDate')):null,
+    (u.sources||[]).filter(s=>s.info!=='ok').map(s=>h('p',null,h('b',null,s.name+': '),why(s.info)[0]+' '+why(s.info)[1])),l('added','newN'),l('updated','updN'),l('rejected','rejN'),
+    (u.sources||[]).some(s=>s.info==='no_connection')&&!S.st.settings.compatDownloads?h('div',{style:'margin-top:1rem'},h('b',null,t('compat')),h('p',{cls:'dim',style:'margin:.3rem 0 .8rem'},t('compatHint')),
+      btn(t('compatTry'),async()=>{await api('settings',{compatDownloads:true});startUpdate(u.mode==='all'?'all':'installed')},'go')):null);
+}
+/* Converters for further file types: /data/cheathub/formats/<ext>.js sets CheatHubFormats[ext]=(ArrayBuffer,name)=>trainer object. */
+window.CheatHubFormats={};
+async function importFile(f){
+  let data=f,n=f.name;const ext=n.split('.').pop().toLowerCase();
+  if(!['json','shn','mc4','zip'].includes(ext)){
+    await new Promise(r=>{const s=h('script',{src:'/formats/'+ext.replace(/[^a-z0-9]/g,'')+'.js'});s.onload=s.onerror=r;document.head.append(s)});
+    const conv=window.CheatHubFormats[ext];
+    if(!conv)return explain('unsupported_format',n);
+    try{data=JSON.stringify(await conv(await f.arrayBuffer(),n));n=n.slice(0,-ext.length)+'json'}catch(e){return explain('bad_json',String(e))}
+  }
+  imported(await api('import?name='+encodeURIComponent(n),data,true));
+}
+async function imported(r){
+  S.games=S.titles=null;await poll();await render();
+  const bad=r.rejected||[];
+  if(!r.ok&&!bad.length)return explain(r.reason);
+  dialog(t('import'),[h('p',null,t('imported',r.added||0,r.updated||0,bad.length)),h('ul',null,bad.slice(0,40).map(b=>h('li',{dir:'auto'},b.file+': '+why(b.reason)[0]+' '+why(b.reason)[1])))]);
+}
+async function addTile(all){
+  const r=await api('tile',{all:!!all});
+  if(r.reason==='tile_all')return dialog(t('tileAsk'),[h('p',null,t('tileAsk1')),h('p',null,t('tileAsk2'))],[btn(t('cancel'),closeDialog),btn(t('tileDo'),()=>{closeDialog();addTile(true)},'go')]);
+  await poll();await render();
+  r.ok?toast(t('tileOk')):explain(r.reason);
+}
+async function appCheck(loud){
+  const a=await api('appupdate');
+  if(a.newer)dialog(t('newer',a.available),[h('pre',null,a.notes||''),h('p',{dir:'ltr'},a.url||''),h('p',{cls:'dim'},t('appHint'))]);
+  else if(loud)a.reason?explain(a.reason):toast(t('latest'));
+}
+
+/* ------------------------------------------------------------------ drawing */
+const keyOf=e=>e&&e.dataset?e.dataset.k:null;
+function focusKey(k){const e=k&&[...document.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k&&!x.disabled);if(e)e.focus({preventScroll:true});return!!e}
+const FOCUS='button,input:not([hidden]),select,summary,pre[tabindex]';
+const usable=e=>!e.disabled&&e.offsetParent!==null;
+function enterMain(){const e=[...$('#main').querySelectorAll(FOCUS)].find(usable);if(e)e.focus({preventScroll:true});return!!e}
+const sig=()=>JSON.stringify([S.st.playing.running,S.st.playing.id,S.st.playing.pid,S.st.playing.active,S.st.playing.ready,S.st.tile,S.st.blocked,S.st.db.files]);
+let turn=0;
+async function render(){
+  if(S.dead||S.pair||!S.st)return screen();
+  const [p,tid]=(location.hash.slice(1)||'home').split('/'),page=V[p]?p:'home',mine=++turn,m=$('#main');
+  const moved=S.page!==page||S.tid!==tid;
+  const prev=S.tid;
+  if(moved){S.filter.q=S.filter.cq=S.filter.cat='';S.filter.other=false}
+  S.page=page;S.tid=tid;
+  if($('#main')===null)document.body.replaceChildren(...shell);
+  nav();
+  let body;
+  try{body=await V[page](tid)}catch(e){if(e.message==='pair'||e instanceof TypeError&&/fetch|load/i.test(e.message))return poll();throw e}
+  if(mine!==turn)return; /* a newer page is on its way */
+  const a=document.activeElement,k=keyOf(a),pos=a&&a.selectionStart,top=$('#main').scrollTop;
+  $('#main').replaceChildren(...[body].flat(4).filter(Boolean));
+  $('#main').scrollTop=moved?0:top;
+  if(!$('#modal').hidden)return;
+  if(!focusKey(k)&&!(prev&&focusKey('g-'+prev))&&!enterMain())focusKey('nav-'+page)||focusKey('nav-home');
+  if(k==='search'&&pos!==null)try{document.activeElement.setSelectionRange(pos,pos)}catch(e){}
+}
+const shell=[...document.body.children].filter(e=>e.tagName!=='SCRIPT');
+function screen(){
+  const box=S.pair?[h('h1',null,t('pair')),h('p',{style:'margin:.8rem 0 1.2rem'},t('pairHint')),h('input',{id:'code',type:'tel',inputmode:'numeric',maxlength:6,autocomplete:'one-time-code','aria-label':'PIN',style:'max-width:12rem;font-size:1.6rem;letter-spacing:.3rem;margin-bottom:1rem',dir:'ltr',onkeydown:e=>e.key==='Enter'&&pair()}),h('div',null,btn(t('connect'),pair,'go')),h('p',{id:'perr',style:'color:var(--red)'})]
+    :[h('h1',null,t('dead')),h('p',{style:'margin:.8rem 0'},t('deadHint')),h('ol',null,h('li',null,t('dead1')),h('li',null,t('dead2')),h('li',null,t('dead3'))),h('p',{cls:'dim',style:'margin:1rem 0'},t('deadTip')),btn(t('retry'),poll,'go'),h('p',{cls:'dim small'},t('waiting')+'…')];
+  document.body.replaceChildren(h('div',{cls:'center'},h('div',null,box)));
+  const f=$('#code')||$('.go');if(f)f.focus();
+}
+async function pair(){
+  const r=await api('pair',{pin:$('#code').value.trim()});
+  if(!r.ok){$('#perr').textContent=why(r.reason).join(' ');return}
+  S.pair=false;document.body.replaceChildren(...shell);await poll();render();
+}
+function setLang(l){S.lang=l;W=l==='ar'?AR:EN;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';try{localStorage.lang=l}catch(e){}}
+let timer,misses=0;
+async function poll(){
+  clearTimeout(timer);
+  const was=S.st;let wait=3000;
+  try{
+    const st=await api('status');misses=0;S.st=st;
+    if(st.settings.lang&&st.settings.lang!==S.lang)setLang(st.settings.lang);
+    if(S.dead||(!was&&!S.pair)){S.dead=false;document.body.replaceChildren(...shell);S.games=null;render();if(!was&&st.settings.checkApp)appCheck(false)}
+    else if(was){
+      if(was.update.running&&!st.update.running){S.games=S.titles=null;if($('#modal').hidden)render()}
+      else if(S.page==='updates'&&st.update.running&&$('#job')){const k=keyOf(document.activeElement);$('#job').replaceChildren(job(st.update));if(document.activeElement===document.body)focusKey(k)}
+      if(was.db.files!==st.db.files||was.playing.id!==st.playing.id)S.games=S.titles=null;
+      const s=sig();
+      if(S.last&&s!==S.last){nav();if(S.page!=='settings'&&S.page!=='updates'&&$('#modal').hidden)render()}
+      if($('#pin')&&$('#pin').textContent!==st.pin)$('#pin').textContent=st.pin;
+      S.last=s;
+    }
+    if(st.update.running)wait=1000;
+  }catch(e){
+    if(S.pair){if(!$('#code'))screen();return}
+    if(++misses>1||!was){if(!S.dead){S.dead=true;screen()}}
+    wait=2000;
+  }
+  timer=setTimeout(poll,wait);
+}
+
+/* ------------------------------------------------------------------ controller */
+function move(dx,dy){
+  const root=$('#modal')&&!$('#modal').hidden?$('#card'):document.body,cur=document.activeElement;
+  const all=[...root.querySelectorAll(FOCUS)].filter(usable);
+  if(!all.includes(cur)){if(all[0])all[0].focus();return}
+  const a=cur.getBoundingClientRect();let best=null,score=1e9;
+  for(const e of all){
+    if(e===cur)continue;
+    const b=e.getBoundingClientRect();
+    /* Distance in the pressed direction, plus a penalty for everything that is off to the side. */
+    const main=dx?dx>0?b.left-a.right:a.left-b.right:dy>0?b.top-a.bottom:a.top-b.bottom;
+    const side=dx?Math.max(0,b.top-a.bottom,a.top-b.bottom):Math.max(0,b.left-a.right,a.left-b.right);
+    const mid=dx?Math.abs(b.top+b.bottom-a.top-a.bottom)/2:Math.abs(b.left+b.right-a.left-a.right)/2;
+    if(main<-Math.min(a.height,b.height,20)/2)continue;
+    const inNav=x=>x.closest('nav')!==null,s=Math.max(0,main)+side*3+mid*.15+(dy&&inNav(e)!==inNav(cur)?1e5:0);
+    if(s<score){score=s;best=e}
+  }
+  const a1=cur.closest('nav'),b1=best&&best.closest('nav');
+  if(dx&&a1&&!b1&&enterMain())return;
+  if(dx&&!a1&&b1)best=$('nav [aria-current]')||best;
+  if(best&&score<1e5){best.focus({preventScroll:true});best.scrollIntoView({block:'center',inline:'nearest'})}
+}
+addEventListener('keydown',e=>{
+  const c=e.keyCode,arrow={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[c],el=document.activeElement;
+  document.documentElement.classList.add('pad');
+  if(arrow){
+    if(el.tagName==='INPUT'&&arrow[0]&&el.value)return; /* move inside the text */
+    if(el.tagName==='PRE'&&arrow[1]&&(arrow[1]>0?el.scrollTop+el.clientHeight<el.scrollHeight-2:el.scrollTop>0))return;
+    e.preventDefault();move(arrow[0],arrow[1]);
+  }else if((c===27||c===8&&el.tagName!=='INPUT')&&$('#modal')){
+    if(!$('#modal').hidden){e.preventDefault();closeDialog()}
+    else if(c===27&&S.page==='game'){e.preventDefault();history.back()}
+  }else if((c===116||c===117)&&/PlayStation/.test(navigator.userAgent)){ /* L1, R1 */
+    e.preventDefault();go(PAGES[(PAGES.indexOf(S.page==='game'?S.from||'mine':S.page)+(c===117?1:PAGES.length-1))%PAGES.length]);
+  }
+});
+addEventListener('mousemove',()=>document.documentElement.classList.remove('pad'));
+addEventListener('hashchange',()=>{if($('#modal'))$('#modal').hidden=true;render()});
+if(window.applicationCache)applicationCache.addEventListener('updateready',()=>{applicationCache.swapCache();location.reload()});
+try{setLang(localStorage.lang||((navigator.language||'').slice(0,2)==='ar'?'ar':'en'))}catch(e){setLang('en')}
+poll();
+</script>
+</body>
+</html>

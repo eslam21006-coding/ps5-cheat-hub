@@ -1,0 +1,10 @@
+{
+  "applicationCategoryType": 65536,
+  "deeplinkUri": "http://127.0.0.1:9797/",
+  "localizedParameters": {
+    "defaultLanguage": "en-US",
+    "en-US": { "titleName": "Cheat Hub" },
+    "ar-AE": { "titleName": "Cheat Hub" }
+  },
+  "titleId": "CHUB00001"
+}
