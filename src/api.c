@@ -415,14 +415,14 @@ void api_handle(Req *r) {
     return;
   }
   if (is_get && !strcmp(r->path, "/icon.png")) {
-    http_send(r, 200, "image/png", web_icon, web_icon_size, "Cache-Control: max-age=86400\r\n");
+    http_send(r, 200, "image/png", web_icon, web_icon_size, "Cache-Control: no-cache\r\n");
     return;
   }
   if (is_get && !strcmp(r->path, "/cheathub.appcache")) {
     /* Keeps the interface on the console, so it can explain how to start the service when it is not running. */
     char m[200], sha[41];
     git_blob_sha(web_index, web_index_size, sha);
-    int n = snprintf(m, sizeof m, "CACHE MANIFEST\n# %s %s\nCACHE:\n/\n/icon.png\nNETWORK:\n*\n", CH_VERSION, sha);
+    int n = snprintf(m, sizeof m, "CACHE MANIFEST\n# %s %s\nCACHE:\n/\n/icon.png?2\nNETWORK:\n*\n", CH_VERSION, sha);
     http_send(r, 200, "text/cache-manifest", m, (size_t)n, "Cache-Control: no-cache\r\n");
     return;
   }

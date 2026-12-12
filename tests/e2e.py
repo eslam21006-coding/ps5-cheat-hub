@@ -433,6 +433,11 @@ def test_icon():
     ok("open page http://127.0.0.1" in log(), "without an icon the page opens by itself")
     ok(post("tile", dict(all=True))["reason"] == "tile_none", "other titles are never registered again")
     ok("InstallAll(" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../src/plat_ps5.c")).read(), "the all-titles call is not in the program")
+    page = call("GET", "/", raw=True)[1].decode()
+    url = page.split('rel="icon" href="')[1].split('"')[0]
+    r, pic = call("GET", url, raw=True)
+    ok(pic[:4] == b"\x89PNG" and r.getheader("Cache-Control") == "no-cache", "a new picture shows right after an update")
+    ok(page.count(url) == 2 and url in call("GET", "/cheathub.appcache", raw=True)[1].decode().split("\n"), "page and offline copy use the same picture address")
 
 
 def test_access():

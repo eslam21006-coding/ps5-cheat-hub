@@ -52,7 +52,7 @@ Only devices in your home network can connect. Do not forward port 9797 in your 
 - Installed online: choose **Update** for Cheat Hub in Payload Manager, then start it.
 - Installed from USB: import the new `cheathub.elf` in Payload Manager, choose **Replace** and start it.
 
-The new version replaces the running one.
+Until you start it, the old version keeps running. The new one then replaces it.
 
 Cheats, favorites and settings stay. To go back, import an older file from the [releases](https://github.com/eslam21006-coding/ps5-cheat-hub/releases).
 

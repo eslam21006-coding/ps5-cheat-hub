@@ -1,4 +1,4 @@
-# Test report, version 1.0.4
+# Test report, version 1.0.5
 
 Date: 2026-12-12. Run on a PC (Ubuntu in WSL).
 
@@ -7,12 +7,12 @@ Date: 2026-12-12. Run on a PC (Ubuntu in WSL).
 | Level | Status |
 |---|---|
 | Compiles for PS5 without warnings in its own code | yes, ps5-payload-sdk v0.50; builds are byte-identical |
-| Automated tests | 107 of 107 checks passed, with memory error checking on |
+| Automated tests | 109 of 109 checks passed, with memory error checking on |
 | Real cheat files | 13,156 files read: 13,151 usable, 5 refused (3 contain no cheats, 2 are leftovers) |
 | Real downloads | all five collections, 13,632 files, 8 refused (4 of those were UTF-16 files, supported since) |
 | Real trainers applied to a test program | Cyberpunk 2077 02.120.000, 17 of 17 cheats |
 | Interface in a desktop browser | keyboard in place of the D-pad, TV size, phone size, Arabic |
-| **Run on a real PS5** | 1.0.0 started on firmware 13.60 and showed its message, but could not add the icon. Later the page opened (most likely 1.0.1, the version was not checked); normal downloads failed with "No connection". Compatible downloads then worked in 1.0.2. Its **Add icon** stopped an installed game from starting, see STATUS.md; that step is gone in 1.0.3, which was installed there and starts. 1.0.4 has not run on a console yet |
+| **Run on a real PS5** | 1.0.0 started on firmware 13.60 and showed its message, but could not add the icon. Later the page opened (most likely 1.0.1, the version was not checked); normal downloads failed with "No connection". Compatible downloads then worked in 1.0.2. Its **Add icon** stopped an installed game from starting, see STATUS.md; that step is gone in 1.0.3, which was installed there and starts. 1.0.4 and 1.0.5 have not run on a console yet |
 | **Verified on any firmware** | **no** |
 | **Verified with any real game** | **no** |
 

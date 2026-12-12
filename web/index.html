@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cheat Hub</title>
-<link rel="icon" href="/icon.png">
+<link rel="icon" href="/icon.png?2">
 <style>
 /* PS5 Cheat Hub interface. SPDX-License-Identifier: GPL-3.0-or-later */
 :root{--bg:#0a0f1e;--panel:#121a30;--raise:#1a2542;--line:#26345a;--text:#eef3ff;--dim:#9fb0d4;--mint:#3ee0c8;--ink:#05201c;--amber:#ffc45e;--red:#ff7d72;--r:14px}
@@ -306,7 +306,7 @@ function explain(code,detail,title,buttons){
 const PAGES=['home','mine','playing','all','favs','updates','diag','settings'];
 function nav(){
   const cur=S.page==='game'?S.from||'mine':S.page;
-  $('#nav').replaceChildren(h('div',{cls:'brand'},h('img',{src:'/icon.png',alt:''}),'Cheat Hub'),
+  $('#nav').replaceChildren(h('div',{cls:'brand'},h('img',{src:'/icon.png?2',alt:''}),'Cheat Hub'),
     ...PAGES.map(p=>h('button',{type:'button','data-k':'nav-'+p,'aria-current':p===cur?'page':null,onclick:()=>go(p)},t(p),
       p==='playing'&&S.st&&S.st.playing.running&&h('i',{cls:'dot'}))),
     h('div',{cls:'ver dim small'},S.st?'v'+S.st.version:''));
