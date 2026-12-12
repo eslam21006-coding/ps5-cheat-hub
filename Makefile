@@ -1,7 +1,7 @@
 # make            -> build/cheathub.elf   (needs PS5_PAYLOAD_SDK)
 # make host       -> build/cheathub-host  (Linux, used by the tests)
 # make test       -> unit and end-to-end tests
-VERSION := 1.0.2
+VERSION := 1.0.3
 OUT     := build
 SRC     := src/util.c src/cheatfile.c src/db.c src/games.c src/update.c src/engine.c src/http.c src/api.c src/main.c
 TP      := third_party/cJSON.c third_party/miniz.c third_party/aes.c

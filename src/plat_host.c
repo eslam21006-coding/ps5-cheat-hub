@@ -78,13 +78,7 @@ const char *plat_blocked(void) { return *env("CH_BLOCKED") ? env("CH_BLOCKED") :
 bool plat_resumed(void) { return false; }
 void plat_info(cJSON *o) { cJSON_AddStringToObject(o, "firmware", "host"); }
 void plat_processes(void (*cb)(const char *, int, void *), void *ud) { cb("CheatRunner.elf", 1, ud); }
-static bool g_tile;
-bool plat_tile_ok(void) { return g_tile; }
-int  plat_install_tile(bool force, bool all) { /* CH_OLDTILE: behave like a firmware that can register a single title */
-  (void)force;
-  g_tile |= all || getenv("CH_OLDTILE");
-  return g_tile ? 0 : 1;
-}
+int  plat_install_tile(bool force) { return (void)force, getenv("CH_OLDTILE") ? 0 : 1; } /* CH_OLDTILE: a firmware that can register a single title */
 void plat_open_page(const char *url, bool during_game) { (void)during_game; ch_log("info", "open page %s", url); }
 
 void plat_notify(const char *fmt, ...) {

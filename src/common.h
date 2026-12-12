@@ -104,9 +104,8 @@ void plat_processes(void (*cb)(const char *name, int pid, void *ud), void *ud);
 void plat_notify(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 int  plat_fetch(const char *url, const char *path, size_t max, bool allow_unverified,
                 void (*progress)(size_t got, size_t total), int *status);
-/* 0 = in place, 1 = this firmware only has the call that goes through every installed title (pass all = true), -1 = failed */
-int  plat_install_tile(bool force, bool all);
-bool plat_tile_ok(void);
+/* 0 = in place, 1 = this firmware has no call that adds a single icon, -1 = failed */
+int  plat_install_tile(bool force);
 void plat_open_page(const char *url, bool during_game);
 
 /* ---- db.c ---- */

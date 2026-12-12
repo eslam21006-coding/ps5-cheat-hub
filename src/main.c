@@ -73,9 +73,9 @@ int main(void) {
   }
   char url[40];
   snprintf(url, sizeof url, "http://127.0.0.1:%d/", http_port());
-  bool tile = !plat_install_tile(false, false);
+  bool tile = !plat_install_tile(false);
   if (tile) plat_notify("Cheat Hub " CH_VERSION " is ready.\nOpen it from Media on the home screen.");
-  else plat_notify("Cheat Hub " CH_VERSION " is ready.\nIts page opens now. You can add the icon there.");
+  else plat_notify("Cheat Hub " CH_VERSION " is ready.\nIts page opens now. Start Cheat Hub again to reopen it.");
   /* Starting it a second time is the way in when the icon is missing. */
   if (!tile || again) plat_open_page(url, again);
 

@@ -23,7 +23,7 @@ Then install Cheat Hub from **Get Payloads** and continue with step 4. If you ha
 2. Plug the drive into the PS5, run your jailbreak as usual and open **Payload Manager**.
 3. Open **Get Payloads** and find `cheathub.elf` under **USB Storage**. Choose **Move to Internal**, then **Copy to Internal**.
 4. Open **Dashboard** and select `cheathub.elf` to start it.
-5. A message says "Cheat Hub is ready". On firmware 12 and later its page opens by itself, because there is no icon yet. Choose **Add icon** there and confirm. The icon appears on the home screen under **Media**, not under Games. On older firmware this happens without asking.
+5. A message says "Cheat Hub is ready". On firmware 12 and later its page opens by itself, and there is no icon: to open the page again, start `cheathub.elf` again. On older firmware an icon appears on the home screen under **Media**, not under Games.
 6. In Payload Manager, open **Autoload**, choose **Enable Autoload** if it is off, then **Add Item to Sequence** and pick `cheathub.elf`. Place it **after** kstuff and your mounting tools.
 
 From then on, Cheat Hub starts together with Payload Manager and you only open the icon. Cheat Hub never edits the Autoload list itself.
@@ -71,7 +71,7 @@ Nothing else on the console was changed.
 |---|---|
 | The icon says "Cheat Hub is not running" | Open Payload Manager and start `cheathub.elf`. The page continues by itself. |
 | The icon shows a connection error instead | The same. The page can only explain itself after it was opened once. |
-| The icon is missing | Look under **Media**, next to Games at the top of the home screen. If it is not there, start `cheathub.elf` in Payload Manager again: this always opens the page. Then choose **Settings > Add icon**. |
+| The icon is missing | Look under **Media**, next to Games at the top of the home screen. If it is not there, start `cheathub.elf` in Payload Manager again: this always opens the page. Firmware 12 and later has no safe way to add the icon. |
 | The game crashes after a cheat | Start the game again; no cheat is on. The cheat is now marked "Game closed after use". |
 | "The game code here is not what this cheat expects" | Close other cheat programs and restart the game. If it stays, use the same cheat by another author. |
 | A cheat cannot be switched off | Restart the game. Cheats only change memory, never game files. |

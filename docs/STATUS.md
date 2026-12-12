@@ -1,6 +1,6 @@
 # Project status
 
-Version 1.0.2, 2026-12-12.
+Version 1.0.3, 2026-12-12.
 
 ## Done
 
@@ -18,7 +18,7 @@ Game detection, cheat collection with five sources, updates, import, compatibili
 |---|---|
 | One program plus a web icon, not a native app | A native app would take the place of the running game. (Concluded from how the system runs one big app at a time, not tested.) |
 | The app never edits Autoload | You asked for no changes there without confirmation |
-| Registering the icon through all installed titles needs your consent | Firmware 12 and later has no call for a single title, according to the source of ShadowMount+. Payload Manager uses the same fallback |
+| No icon on firmware 12 and later | The only call there registers every title in `/user/app` again. On a 13.60 console it broke a game, see 1.0.3 |
 | The system's game database is not read or written | Folders and parameter files are enough, and nothing can break |
 | Cheats are identified by their bytes, not their names | The same cheat exists in many files and languages |
 | Dependencies and conflicts are calculated from the bytes | No file format states them reliably |
@@ -27,6 +27,8 @@ Game detection, cheat collection with five sources, updates, import, compatibili
 | No menu on top of the game | Known methods have a history of crashes |
 
 ## Changes
+
+**1.0.3**: **Add icon** no longer registers all titles on firmware 12 and later. On a 13.60 console that call (1.0.1 and 1.0.2) pointed Hogwarts Legacy, installed on the M.2 drive, at a leftover folder of an earlier mount in `/user/app`. The game then failed with CE-105773-3, also after a restart. Restoring the entry in the console's game database and moving the leftover folder away fixed it. Icons that are already there stay.
 
 **1.0.2**: On the same PS5 the page then opened (most likely 1.0.1, the version was not checked), but all five sources failed with "No connection". The update page now offers Compatible downloads with one button, the log records the exact error, and a blocked normal route is no longer tried again for every file.
 

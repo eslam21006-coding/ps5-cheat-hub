@@ -166,7 +166,6 @@ static cJSON *status(const Req *r) {
   const char *b = plat_blocked();
   cJSON_AddStringToObject(o, "blocked", b ? b : "");
   cJSON_AddBoolToObject(o, "local", r->loopback);
-  cJSON_AddBoolToObject(o, "tile", plat_tile_ok());
   pthread_mutex_lock(&g_user_lock);
   cJSON_AddItemToObject(o, "settings", cJSON_Duplicate(cJSON_GetObjectItem(g_user, "settings"), 1));
   cJSON_AddItemToObject(o, "updated", cJSON_Duplicate(cJSON_GetObjectItem(g_user, "updated"), 1));
@@ -395,8 +394,8 @@ static void post(Req *r, const char *p) {
   else if (!strcmp(p, "sources/clear")) out = db_remove_source(id) ? fail(err) : okay();
   else if (!strcmp(p, "importusb")) out = import_usb();
   else if (!strcmp(p, "tile")) {
-    int rc = plat_install_tile(true, jbool(b, "all"));
-    out = !rc ? okay() : fail(rc > 0 ? "tile_all" : "tile_failed");
+    int rc = plat_install_tile(true);
+    out = !rc ? okay() : fail(rc > 0 ? "tile_none" : "tile_failed");
   }
   else if (!strcmp(p, "quit") && r->loopback) g_quit = true, out = okay();
   http_json(r, out ? 200 : 400, out ? out : fail("bad_request"));

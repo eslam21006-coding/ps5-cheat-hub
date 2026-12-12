@@ -26,7 +26,6 @@ int sceKernelGetAppInfo(pid_t pid, AppInfo *info);
 int sceKernelSendNotificationRequest(int, Notify *, size_t, int);
 int sceAppInstUtilInitialize(void);
 int sceAppInstUtilTerminate(void);
-int sceAppInstUtilAppInstallAll(void *);
 int sceUserServiceInitialize(void *);
 int sceSystemServiceLaunchWebBrowser(const char *uri, void *);
 
@@ -493,9 +492,7 @@ static bool same_file(const char *path, const char *data, size_t n) {
 
 #define TILE_DIR "/user/app/" TILE_ID "/sce_sys"
 
-bool plat_tile_ok(void) { return path_exists(TILE_DIR "/param.json"); } /* removed again when registering fails */
-
-int plat_install_tile(bool force, bool all) {
+int plat_install_tile(bool force) {
   const char *param = TILE_DIR "/param.json", *icon = TILE_DIR "/icon0.png";
   if (!force && same_file(param, tile_param, tile_param_size) && same_file(icon, web_icon, web_icon_size)) return 0;
   int (*install)(const char *, const char *, void *) = NULL;
@@ -506,18 +503,19 @@ int plat_install_tile(bool force, bool all) {
     return -1;
   }
   if (!kernel_dynlib_handle(-1, "libSceAppInstUtil.sprx", &h)) install = (void *)kernel_dynlib_resolve(-1, h, "Wudg3Xe3heE");
-  if (!install && !all) { /* firmware 12 and later, according to ShadowMount+ */
+  if (!install) {
+    /* Firmware 12 and later only has sceAppInstUtilAppInstallAll. Never call it: on a 13.60 console it pointed a game on the M.2
+     * drive at a leftover folder in /user/app, and the game stopped starting (CE-105773-3). */
     sceAppInstUtilTerminate();
-    unlink(param);
-    ch_log("warn", "home screen icon: this firmware has no call for a single title, waiting for the user's consent");
-    return 1;
+    ch_log("info", "home screen icon: this firmware has no call for a single title");
+    return path_exists(param) ? 0 : 1; /* an icon from an earlier version stays */
   }
   rc = -1;
   if (!mkdir_p(TILE_DIR) && !write_file_atomic(param, tile_param, tile_param_size) && !write_file_atomic(icon, web_icon, web_icon_size))
-    rc = install ? install(TILE_ID, "/user/app/", NULL) : sceAppInstUtilAppInstallAll(NULL);
+    rc = install(TILE_ID, "/user/app/", NULL);
   sceAppInstUtilTerminate();
   bool ok = !rc || (unsigned)rc == 0x80990002u; /* already registered */
-  ch_log(ok ? "info" : "error", "home screen icon (%s): 0x%08x", install ? "single title" : "all titles", (unsigned)rc);
+  ch_log(ok ? "info" : "error", "home screen icon: 0x%08x", (unsigned)rc);
   if (!ok) unlink(param); /* so the next start tries again */
   return ok ? 0 : -1;
 }

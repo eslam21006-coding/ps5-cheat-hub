@@ -430,9 +430,9 @@ def test_import():
 def test_icon():
     print("home screen icon on new firmware")
     log = lambda: open(DATA + "/stdout.txt").read()
-    ok("open page http://127.0.0.1" in log() and not get("status")["tile"], "without an icon the page opens by itself")
-    ok(post("tile")["reason"] == "tile_all" and not get("status")["tile"], "going through all titles needs consent")
-    ok(post("tile", dict(all=True))["ok"] and get("status")["tile"], "and happens after it")
+    ok("open page http://127.0.0.1" in log(), "without an icon the page opens by itself")
+    ok(post("tile", dict(all=True))["reason"] == "tile_none", "other titles are never registered again")
+    ok("InstallAll(" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../src/plat_ps5.c")).read(), "the all-titles call is not in the program")
 
 
 def test_access():

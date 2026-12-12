@@ -137,7 +137,7 @@ lang:'Language',autoMain:'Automatic activation',autoMainHint:'Off by default. Al
 lan:'Phone and PC access',lanHint:'Lets devices in your home network open Cheat Hub. Off by default.',lanOpen:'On the other device open',lanPin:'and enter this PIN',forget:'Forget all devices',forgot:'All devices were removed',localOnly:'Can only be changed on the console.',
 compat:'Compatible downloads',compatTry:'Switch on and try again',compatHint:'Use only if updates fail with "no connection" although the internet works. The connection is then not checked for authenticity. Files are still compared with the repository listing.',
 app:'Cheat Hub version',appHint:'New versions are installed by hand, see the guide. Your cheats and settings stay.',appRepo:'Release repository (owner/name)',check:'Check now',checkStart:'Check when Cheat Hub opens',newer:'Version {0} is available',latest:'You have the latest version',
-tile:'Home screen icon',tileHint:'It is under Media, next to Games. Add it again if it is missing.',tileDo:'Add icon',tileOk:'Done. Look under Media in a minute.',tileNone:'Add Cheat Hub to your home screen',tileNoneHint:'The icon is not there yet. Until then, start cheathub.elf in Payload Manager again to open this page.',tileAsk:'Add the icon?',tileAsk1:'Your firmware has no command to add just one icon. The only way is to let the PS5 go through all installed titles and register the new ones.',tileAsk2:'Payload Manager adds its own icon the same way. Your games are not reinstalled. Close your game first.',
+tile:'Home screen icon',tileHint:'It is under Media, next to Games. Add it again if it is missing.',tileDo:'Add icon',tileOk:'Done. Look under Media in a minute.',
 quit:'Stop Cheat Hub',quitHint:'Cheats that are on stay on until the game closes.',quitDo:'Stop',
 dead:'Cheat Hub is not running',deadHint:'The icon is fine, but the program behind it is not running. It has to be started after every restart of the console.',
 dead1:'Run your jailbreak as usual.',dead2:'Open Payload Manager and start cheathub.elf.',dead3:'This page continues by itself.',deadTip:'To avoid this step, add cheathub.elf to the Autoload list in Payload Manager once.',waiting:'Waiting for Cheat Hub',
@@ -177,7 +177,7 @@ no_connection:['No connection to the internet.','Check the network. If it works 
 rate_limited:['GitHub allows only a few requests per hour.','Try again in an hour.'],server_error:['The source is not reachable right now.','Try again later.'],not_found:['The repository or file does not exist.','Check the name and branch.'],bad_listing:['The source sent an unexpected answer.','Try again later.'],
 checksum_mismatch:['The downloaded file is not the one the repository lists.','It was thrown away. Try again later.'],cancelled:['Stopped.',''],already_running:['An update is already running.','Wait until it ends.'],
 bad_source:['This source is not valid.','Use the form owner/repository and an existing branch.'],usb_nothing_found:['No cheat files on USB.','Put JSON, SHN, MC4 or ZIP files in a folder named "cheathub" on the drive.'],
-no_channel:['No release repository is set.','Enter one below to check for new versions.'],tile_all:['Your firmware has no command to add just one icon.',''],tile_failed:['The icon could not be added.','Start cheathub.elf in Payload Manager again whenever you want to open this page. The reason is in the log under Diagnostics.'],
+no_channel:['No release repository is set.','Enter one below to check for new versions.'],tile_none:['Your firmware has no safe way to add the icon.','Start cheathub.elf in Payload Manager again whenever you want to open this page.'],tile_failed:['The icon could not be added.','Start cheathub.elf in Payload Manager again whenever you want to open this page. The reason is in the log under Diagnostics.'],
 no_thread:['The update could not be started.','Stop Cheat Hub in Settings and start it again.'],
 pin_wrong:['Wrong PIN.','Look at the console again. The PIN changes.'],pin_wait:['Too many attempts.','Wait one minute.'],forbidden:['Not allowed.',''],bad_request:['This did not work.','Reload the page.']}};
 const AR={
@@ -215,7 +215,7 @@ lang:'اللغة',autoMain:'التفعيل التلقائي',autoMainHint:'مت�
 lan:'الوصول من الهاتف والكمبيوتر',lanHint:'يسمح لأجهزة شبكتك المنزلية بفتح Cheat Hub. متوقف افتراضياً.',lanOpen:'افتح على الجهاز الآخر',lanPin:'وأدخل هذا الرمز',forget:'نسيان كل الأجهزة',forgot:'تمت إزالة كل الأجهزة',localOnly:'يمكن تغييره من جهاز PS5 فقط.',
 compat:'تنزيل متوافق',compatTry:'التفعيل والمحاولة مجدداً',compatHint:'استخدمه فقط إذا فشل التحديث برسالة "لا يوجد اتصال" رغم أن الإنترنت يعمل. عندها لا يتم التحقق من هوية الاتصال، لكن تبقى مقارنة الملفات بقائمة المستودع.',
 app:'إصدار Cheat Hub',appHint:'تُثبَّت الإصدارات الجديدة يدوياً، راجع الدليل. يبقى الغش والإعدادات كما هي.',appRepo:'مستودع الإصدارات (owner/name)',check:'تحقق الآن',checkStart:'التحقق عند فتح Cheat Hub',newer:'الإصدار {0} متاح',latest:'لديك أحدث إصدار',
-tile:'أيقونة الشاشة الرئيسية',tileHint:'تجدها في قسم الوسائط بجانب الألعاب. أضفها مجدداً إذا اختفت.',tileDo:'إضافة الأيقونة',tileOk:'تم. انظر في قسم الوسائط بعد دقيقة.',tileNone:'أضف Cheat Hub إلى الشاشة الرئيسية',tileNoneHint:'الأيقونة غير موجودة بعد. إلى ذلك الحين، شغّل cheathub.elf مجدداً من Payload Manager لفتح هذه الصفحة.',tileAsk:'إضافة الأيقونة؟',tileAsk1:'لا يوجد في نظام جهازك أمر لإضافة أيقونة واحدة فقط. الطريقة الوحيدة هي أن يمر PS5 على كل العناوين المثبتة ويسجّل الجديد منها.',tileAsk2:'يضيف Payload Manager أيقونته بالطريقة نفسها. لن يُعاد تثبيت ألعابك. أغلق اللعبة أولاً.',
+tile:'أيقونة الشاشة الرئيسية',tileHint:'تجدها في قسم الوسائط بجانب الألعاب. أضفها مجدداً إذا اختفت.',tileDo:'إضافة الأيقونة',tileOk:'تم. انظر في قسم الوسائط بعد دقيقة.',
 quit:'إيقاف Cheat Hub',quitHint:'يبقى الغش المفعّل حتى تُغلق اللعبة.',quitDo:'إيقاف',
 dead:'Cheat Hub لا يعمل',deadHint:'الأيقونة سليمة، لكن البرنامج نفسه لا يعمل. يجب تشغيله بعد كل إعادة تشغيل للجهاز.',
 dead1:'شغّل الجيلبريك كالمعتاد.',dead2:'افتح Payload Manager وشغّل cheathub.elf.',dead3:'ستكمل هذه الصفحة تلقائياً.',deadTip:'لتجنب هذه الخطوة، أضف cheathub.elf مرة واحدة إلى قائمة Autoload في Payload Manager.',waiting:'في انتظار Cheat Hub',
@@ -253,7 +253,7 @@ no_connection:['لا يوجد اتصال بالإنترنت.','تحقق من ا�
 rate_limited:['يسمح GitHub بعدد قليل من الطلبات كل ساعة.','حاول بعد ساعة.'],server_error:['تعذر الوصول إلى المصدر الآن.','حاول لاحقاً.'],not_found:['المستودع أو الملف غير موجود.','تحقق من الاسم والفرع.'],bad_listing:['أرسل المصدر رداً غير متوقع.','حاول لاحقاً.'],
 checksum_mismatch:['الملف الذي تم تنزيله ليس هو المذكور في المستودع.','تم حذفه. حاول لاحقاً.'],cancelled:['تم الإيقاف.',''],already_running:['هناك تحديث يعمل بالفعل.','انتظر حتى ينتهي.'],
 bad_source:['هذا المصدر غير صالح.','استخدم الشكل owner/repository وفرعاً موجوداً.'],usb_nothing_found:['لا توجد ملفات غش على USB.','ضع ملفات JSON أو SHN أو MC4 أو ZIP في مجلد باسم "cheathub" على القرص.'],
-no_channel:['لم يتم تحديد مستودع الإصدارات.','أدخل واحداً بالأسفل للتحقق من الإصدارات الجديدة.'],tile_all:['لا يوجد في نظام جهازك أمر لإضافة أيقونة واحدة فقط.',''],tile_failed:['تعذرت إضافة الأيقونة.','شغّل cheathub.elf مجدداً من Payload Manager كلما أردت فتح هذه الصفحة. السبب موجود في السجل ضمن التشخيص.'],
+no_channel:['لم يتم تحديد مستودع الإصدارات.','أدخل واحداً بالأسفل للتحقق من الإصدارات الجديدة.'],tile_none:['لا توجد طريقة آمنة لإضافة الأيقونة في نظام جهازك.','شغّل cheathub.elf مجدداً من Payload Manager كلما أردت فتح هذه الصفحة.'],tile_failed:['تعذرت إضافة الأيقونة.','شغّل cheathub.elf مجدداً من Payload Manager كلما أردت فتح هذه الصفحة. السبب موجود في السجل ضمن التشخيص.'],
 no_thread:['تعذر بدء التحديث.','أوقف Cheat Hub من الإعدادات ثم شغّله من جديد.'],
 pin_wrong:['الرمز غير صحيح.','انظر إلى جهاز PS5 مجدداً، فالرمز يتغير.'],pin_wait:['محاولات كثيرة.','انتظر دقيقة واحدة.'],forbidden:['غير مسموح.',''],bad_request:['لم تنجح العملية.','أعد تحميل الصفحة.']}};
 let W=EN;
@@ -341,7 +341,6 @@ async home(){
   const stat=(v,k)=>h('div',null,h('b',{cls:'num'},v),h('span',{cls:'small dim'},t(k)));
   return[hero(),h('div',{cls:'stats'},stat(g.length,'sGames'),stat(w.length,'sWith'),stat(S.st.db.files,'sFiles'),stat(S.st.worked,'sWorked'),
       h('div',null,h('b',{style:'font-size:1rem;padding:.4rem 0'},date(u.any)),h('span',{cls:'small dim'},t('sLast')))),
-    S.st.tile?null:h('div',{cls:'panel',style:'margin-top:1.4rem'},h('h3',null,t('tileNone')),h('p',{cls:'dim',style:'margin:.4rem 0 .9rem'},t('tileNoneHint')),btn(t('tileDo'),()=>addTile())),
     S.st.db.files?null:h('div',{cls:'panel',style:'margin-top:1.4rem'},h('h3',null,t('emptyDb')),h('p',{cls:'dim',style:'margin:.4rem 0 .9rem'},t('emptyDbHint')),btn(t('getMine'),()=>startUpdate('installed'),'go')),
     r.length?[h('h2',null,t('recent')),h('div',{cls:'grid'},r.map(x=>tile(x)))]:null,
     w.length?[h('h2',null,t('withCheats')),h('div',{cls:'grid'},w.slice(0,16).map(x=>tile(x)))]:null];
@@ -523,10 +522,8 @@ async function imported(r){
   if(!r.ok&&!bad.length)return explain(r.reason);
   dialog(t('import'),[h('p',null,t('imported',r.added||0,r.updated||0,bad.length)),h('ul',null,bad.slice(0,40).map(b=>h('li',{dir:'auto'},b.file+': '+why(b.reason)[0]+' '+why(b.reason)[1])))]);
 }
-async function addTile(all){
-  const r=await api('tile',{all:!!all});
-  if(r.reason==='tile_all')return dialog(t('tileAsk'),[h('p',null,t('tileAsk1')),h('p',null,t('tileAsk2'))],[btn(t('cancel'),closeDialog),btn(t('tileDo'),()=>{closeDialog();addTile(true)},'go')]);
-  await poll();await render();
+async function addTile(){
+  const r=await api('tile',{});
   r.ok?toast(t('tileOk')):explain(r.reason);
 }
 async function appCheck(loud){
@@ -541,7 +538,7 @@ function focusKey(k){const e=k&&[...document.querySelectorAll('[data-k]')].find(
 const FOCUS='button,input:not([hidden]),select,summary,pre[tabindex]';
 const usable=e=>!e.disabled&&e.offsetParent!==null;
 function enterMain(){const e=[...$('#main').querySelectorAll(FOCUS)].find(usable);if(e)e.focus({preventScroll:true});return!!e}
-const sig=()=>JSON.stringify([S.st.playing.running,S.st.playing.id,S.st.playing.pid,S.st.playing.active,S.st.playing.ready,S.st.tile,S.st.blocked,S.st.db.files]);
+const sig=()=>JSON.stringify([S.st.playing.running,S.st.playing.id,S.st.playing.pid,S.st.playing.active,S.st.playing.ready,S.st.blocked,S.st.db.files]);
 let turn=0;
 async function render(){
   if(S.dead||S.pair||!S.st)return screen();
