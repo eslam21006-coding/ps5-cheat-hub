@@ -1,5 +1,7 @@
 # PS5 Cheat Hub
 
+<img src="assets/icon0.png" width="160" alt="Cheat Hub icon: a game controller">
+
 Finds the games on a jailbroken PS5, downloads cheats for them and switches them on while you play. Offline, single player only.
 
 - Controller-friendly app with a home screen icon. English and Arabic.

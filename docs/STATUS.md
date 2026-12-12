@@ -1,6 +1,6 @@
 # Project status
 
-Version 1.0.3, 2026-12-12.
+Version 1.0.4, 2026-12-12.
 
 ## Done
 
@@ -27,6 +27,8 @@ Game detection, cheat collection with five sources, updates, import, compatibili
 | No menu on top of the game | Known methods have a history of crashes |
 
 ## Changes
+
+**1.0.4**: New icon, a game controller. An icon that is already on the home screen gets the new picture too. The button "Update this game" is now called "Update cheats", because it only ever downloaded cheat files.
 
 **1.0.3**: **Add icon** no longer registers all titles on firmware 12 and later. On a 13.60 console that call (1.0.1 and 1.0.2) pointed Hogwarts Legacy, installed on the M.2 drive, at a leftover folder of an earlier mount in `/user/app`. The game then failed with CE-105773-3, also after a restart. Restoring the entry in the console's game database and moving the leftover folder away fixed it. Icons that are already there stay.
 

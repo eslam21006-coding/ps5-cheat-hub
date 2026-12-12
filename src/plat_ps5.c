@@ -508,7 +508,10 @@ int plat_install_tile(bool force) {
      * drive at a leftover folder in /user/app, and the game stopped starting (CE-105773-3). */
     sceAppInstUtilTerminate();
     ch_log("info", "home screen icon: this firmware has no call for a single title");
-    return path_exists(param) ? 0 : 1; /* an icon from an earlier version stays */
+    if (!path_exists(param)) return 1;
+    /* An icon from an earlier version stays. The home screen reads this file directly, so a new picture needs no registration. */
+    if (!same_file(icon, web_icon, web_icon_size)) write_file_atomic(icon, web_icon, web_icon_size);
+    return 0;
   }
   rc = -1;
   if (!mkdir_p(TILE_DIR) && !write_file_atomic(param, tile_param, tile_param_size) && !write_file_atomic(icon, web_icon, web_icon_size))
