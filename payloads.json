@@ -5,10 +5,10 @@
       "id": "cheathub",
       "name": "Cheat Hub",
       "filename": "cheathub.elf",
-      "version": "v1.0.2",
+      "version": "v1.0.3",
       "last_update": "2026-12-12",
-      "url": "https://github.com/eslam21006-coding/ps5-cheat-hub/releases/download/v1.0.2/cheathub.elf",
-      "checksum": "5fdcf0c1f0285c6fcf6fedff4639ec5f47d3eacb6c49c04bc443ebf33372359c",
+      "url": "https://github.com/eslam21006-coding/ps5-cheat-hub/releases/download/v1.0.3/cheathub.elf",
+      "checksum": "88a39f0e20c66b7a52155c52261c4044421f0a2bd94fb24bc35cc274da4e6a96",
       "description": "Cheat manager for offline single-player games",
       "category": "Games",
       "source": "https://github.com/eslam21006-coding/ps5-cheat-hub"
